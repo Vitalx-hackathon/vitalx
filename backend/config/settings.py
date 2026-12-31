@@ -26,10 +26,10 @@ def _env_list(name, default=""):
 
 
 # --- Core -------------------------------------------------------------------
-# On Vercel (VERCEL=1 is always set there) debug defaults OFF even if
-# DJANGO_DEBUG is forgotten; locally it defaults ON for convenience.
-_on_vercel = bool(os.environ.get("VERCEL"))
-DEBUG = _env_bool("DJANGO_DEBUG", default=not _on_vercel)
+# Secure by default: DEBUG is OFF everywhere (local, Vercel, any host)
+# unless DJANGO_DEBUG=true is set explicitly. Only ever enable it for
+# local debugging — never in production.
+DEBUG = _env_bool("DJANGO_DEBUG", default=False)
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
