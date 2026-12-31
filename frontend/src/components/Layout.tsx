@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { runtime } from "../runtime/runtime-client";
-export const links:[string,string][]=[["/","Home"],["/agents","Explore agents"],["/network","Agent network"],["/about","About"],["/docs","Documentation"],["/settings","LLM settings"],["/assistant","Assistant"]];
+export const links:[string,string][]=[["/","Home"],["/agents","Explore agents"],["/about","About"],["/docs","Documentation"],["/assistant","Assistant"]];
 export default function Layout(){
   const [open,setOpen]=useState(false);
   return <>
@@ -15,8 +15,8 @@ export default function Layout(){
     </header>
     <main className="mx-auto max-w-5xl px-5 py-10"><Outlet/></main>
     <footer className="space-y-2 border-t border-white/10 p-5 text-sm text-muted">
-      <p>Runtime: {runtime.status().replace("_"," ")}</p>
-      <p className="flex flex-wrap gap-4">{["about","docs","contact","privacy","terms"].map(p=><Link key={p} to={"/"+p} className="capitalize">{p}</Link>)}<a href="https://github.com/cognizant-ai-labs/agentic-web">Official challenge repository</a></p>
+      
+      <p className="flex flex-wrap gap-4">{["about","docs"].map(p=><Link key={p} to={"/"+p} className="capitalize">{p}</Link>)}<a href="https://github.com/cognizant-ai-labs/agentic-web">Official challenge repository</a></p>
     </footer>
   </>;
 }

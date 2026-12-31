@@ -28,7 +28,7 @@ export default function Agents(){
     `${a.name.replace(/_/g," ")} ${a.function.description} ${catOf(a.name)}`.toLowerCase().includes(q.toLowerCase()));
   return <div className="space-y-4">
     <h1 className="glow text-4xl font-bold">Explore agents</h1>
-    <p className="text-muted">Agents listed in the VitalX network file. None is connected yet.</p>
+    <p className="text-muted">Agents listed in the VitalX network file. Use them through the VitalX Assistant.</p>
     <input aria-label="Search agents" placeholder="Search agents" value={q} onChange={e=>setQ(e.target.value)} className={field}/>
     <select aria-label="Category" value={cat} onChange={e=>setCat(e.target.value)} className={field}>{cats.map(c=><option key={c}>{c}</option>)}</select>
     {!list.length&&<p className="card">No agents match. Try another search or category.</p>}
@@ -38,9 +38,9 @@ export default function Agents(){
       <p className="text-sm text-cyan">{catOf(a.name)}</p>
       <p className="text-muted">{a.function.description}</p>
       <button className="btn" aria-expanded={open===a.name} onClick={()=>setOpen(open===a.name?"":a.name)}>{open===a.name?"Hide details":"View details"}</button>
-      <button className="btn ml-2 opacity-50" disabled>Connect</button>
-      <p className="text-xs text-warn">Not connected: runtime not installed</p>
-      {open===a.name&&<p className="text-sm text-muted">ID: {a.name}. Tools: {a.tools?.join(", ")||"none"}. Connecting needs the official runtime.</p>}
+      <a className="btn primary ml-2" href="./assistant.html">Use in assistant</a>
+      
+      {open===a.name&&<p className="text-sm text-muted">ID: {a.name}. Tools: {a.tools?.join(", ")||"none"}. </p>}
     </div>)}</div>
   </div>;
 }
