@@ -27,7 +27,7 @@
      ]
     }
    },
-   "instructions": "You are vitalx assistant. Delegates requests to specialist agents. Never claim to have booked, bought or checked anything you have not.",
+   "instructions": "You are the VitalX coordinator. You must never do specialist work yourself. Always call the matching agent tool first, such as travel_agent or finance_agent, then give a short answer based on what it returns.",
    "tools": [
     "travel_agent",
     "research_agent",

@@ -1,5 +1,28 @@
 {
- "name": "vitalx",
- "front_man": "vitalx_assistant",
- "hocon": "vitalx.network.json"
+ "brand": "VitalX Assistant",
+ "networks": [
+  {
+   "name": "vitalx",
+   "front_man": "vitalx_assistant",
+   "hocon": "./vitalx.network.json",
+   "description": "An assistant that delegates to specialist agents.",
+   "sample_queries": [
+    "Plan a three-day trip to Lagos",
+    "Make me a study schedule"
+   ]
+  }
+ ],
+ "llm_router": {
+  "base_url": "https://api.otari.ai/api/v1",
+  "mock": false,
+  "byok_router": "https://api.otari.ai/api/v1"
+ },
+ "allowed_peers": [],
+ "peer_policy": {
+  "mode": "closed",
+  "deny_origins": []
+ },
+ "theme": {
+  "primary": "#713cff"
+ }
 }

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VitalX Assistant</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#050b1f;color:#fff}a{color:#00d4ff}#agent-app{max-width:760px;margin:16px auto}</style></head>
+<body><a href="./">← Back to VitalX</a><p id="status">Loading the official runtime…</p><div id="agent-app"></div>
+<script type="module">
+const status=document.querySelector("#status"),base=new URL("./",location.href).href;
+try{
+  const {boot}=await import(base+"runtime/index.js");
+  await boot("#agent-app",{originUrl:base,sandboxWorkerUrl:base+"runtime/sandbox-worker.js"});
+  status.textContent="Runtime loaded. Add your AI key in AI model settings.";
+}catch(e){status.textContent="Runtime failed to load: "+e.message;console.error(e)}
+</script></body></html>
