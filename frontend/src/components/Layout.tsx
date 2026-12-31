@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { runtime } from "../runtime/runtime-client";
-export const links:[string,string][]=[["/","Home"],["/agents","Explore agents"],["/network","Agent network"],["/about","About"],["/docs","Documentation"],["/settings","LLM settings"],["/login","Sign in"],["/signup","Get started"]];
+export const links:[string,string][]=[["/","Home"],["/agents","Explore agents"],["/network","Agent network"],["/about","About"],["/docs","Documentation"],["/settings","LLM settings"],["/assistant","Assistant"]];
 export default function Layout(){
   const [open,setOpen]=useState(false);
   return <>
