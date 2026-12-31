@@ -17,6 +17,7 @@
  "actions": {
   "version": 1,
   "module": "./site-actions.js",
+  "bridge": "./bridge/action-bridge.html",
   "agentTools": ["calculate_budget", "create_schedule"],
   "hostPage": true
  },
