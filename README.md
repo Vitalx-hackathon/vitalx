@@ -88,6 +88,27 @@ items from the conversation; in demo mode you can watch the calls (with
 honest "needs items" receipts) in the Runtime monitor. Nothing is booked
 or bought by these tools.
 
+**Hackathon conformance (Open Agentic Web Challenge, Stage 1):** judges
+run the challenge repo's `conformance/check_site.mjs` (Node 22 + Chrome)
+against the submitted URL — it reads the published files cross-origin and
+drives the page in headless Chrome. Run it the same way before submitting:
+
+```bash
+node conformance/check_site.mjs https://vitalx.vercel.app/
+# optional: also verifies one real model request, with your own low-limit key
+CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://vitalx.vercel.app/
+```
+
+Submit the site root URL (the assistant chat is embedded on the home
+page) or `https://vitalx.vercel.app/assistant.html`. The public agent
+files are served with `Access-Control-Allow-Origin: *` via `vercel.json`
+`headers`, so other sites can read the manifest and network file and call
+the network; the GitHub Pages mirror cannot set headers, so submit the
+Vercel URL. With no key set, the check skips its one real model request
+(`page.model` INFO) and can still PASS; `--files-only` always ends FAIL
+by design because it skips the page check, even when every file check
+passes.
+
 ## Run locally
 
 You need Python 3.11+ and Node 20+.
