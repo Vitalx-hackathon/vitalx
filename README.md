@@ -1,1 +1,147 @@
-# vitalx
+# VitalX
+
+**One Web. Many Agents. Infinite Possibilities.**
+
+VitalX is a hackathon project for the [Open Agentic Web Challenge](https://github.com/cognizant-ai-labs/agentic-web):
+instead of one mega-assistant, a front agent delegates each request to a
+specialist agent — travel, research, shopping, finance, productivity —
+running entirely in the visitor's browser with the visitor's own AI model
+key (BYOK). The site shows what each agent did.
+
+- **Live (frontend-only demo):** https://vitalx-hackathon.github.io/vitalx/
+- **Stack:** React 18 + Vite + TypeScript + Tailwind (frontend) ·
+  Django 5 + DRF (auth API) · official nsdeploy browser runtime in
+  `frontend/public/runtime/` (copied unchanged — see its README).
+
+## What it does
+
+| Page | What it is |
+|---|---|
+| Home (`/`) | Pitch, animated network illustration, how-it-works steps |
+| Explore agents (`/agents`) | The 5 specialist agents from `vitalx.network.json`, searchable/filterable by category |
+| Command center (`/assistant`) | The official assistant chat, mounted in-app: ask for a trip plan, a study schedule, … and watch delegation happen |
+| My connections (`/connections`) | Agents in the published network + per-agent trust choices saved on this device |
+| Runtime monitor (`/runtime`) | Runtime status, load/inspect the compiled network, live execution log |
+| Recent activity (`/activity`) | Persisted history (latest 100 events) of agent executions on this device |
+| Docs / About (`/docs`, `/about`) | Documentation and project story |
+| Sign in / Create account / Forgot / Reset | Token auth against the Django API, including email-based password reset |
+
+## Architecture
+
+```
+frontend/                  Vite + React SPA (HashRouter)
+  src/api.ts               API base-URL resolution (same-origin /api, or VITE_API_BASE_URL)
+  src/runtime/runtime-client.ts
+                           Adapter: lazy-loads public/runtime/, drives its
+                           Engine headlessly (loadTop/run), mounts its UI
+                           (mountAssistant), projects TraceBus events to
+                           ExecutionEvents, persists activity, routes
+                           consent approvals through decide()
+  src/types/contracts.ts   RuntimeClient / Agent / ExecutionEvent contracts
+  public/runtime/          Official browser runtime (do not edit)
+  public/agent-manifest.json   Brand, network pointer, LLM router (Otari), policy
+  public/vitalx.network.json   The agent network: vitalx_assistant front-man +
+                               travel/research/shopping/finance/productivity
+  public/assistant.html    Standalone assistant page (same runtime + BYOK storage)
+
+backend/                   Django 5 + DRF token-auth API
+  config/                  settings (env-driven), wsgi/asgi, urls
+  api/                     health, signup, login, me, password-reset
+                           (request/confirm), change-password + tests
+```
+
+Auth flow: `POST /api/signup|login` returns a DRF token, stored in
+`sessionStorage`; `GET /api/me` validates it (Dashboard), `DELETE /api/me`
+logs out. Password reset: `POST /api/password-reset` always replies with
+the same generic message (no account enumeration), emails a signed,
+single-use link to `FRONTEND_URL/#/reset?email=…&token=…`;
+`POST /api/password-reset/confirm` sets the new password and invalidates
+existing tokens.
+
+The agent runtime needs **no server**: networks are published as JSON +
+manifest and executed in the browser. A visitor adds their own key
+(Otari/OpenRouter/etc.) in the assistant's ⚙ AI model settings; keys are
+stored only in that browser's localStorage and sent only to the chosen
+provider.
+
+## Run locally
+
+You need Python 3.11+ and Node 20+.
+
+```bash
+# 1) Backend (terminal 1)
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 8000
+```
+
+```bash
+# 2) Frontend (terminal 2)
+cd frontend
+npm install
+npm run dev        # http://localhost:5173 — Vite proxies /api to Django :8000
+```
+
+Then open http://localhost:5173, create an account, and open the
+Command center to try the assistant (add a model key under ⚙).
+
+Configuration is environment-driven — see `.env.example` (repo root) and
+`backend/.env.example`. Highlights: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`,
+`DATABASE_URL` (unset = local SQLite; set = Postgres, e.g. Supabase),
+`FRONTEND_URL` (used in reset emails), SMTP vars (`EMAIL_HOST`, …).
+
+**Password reset locally:** with `DJANGO_DEBUG=true` and no SMTP server,
+reset links are printed to the Django console. For faster local testing
+set `PASSWORD_RESET_EXPOSE_TOKEN_IN_RESPONSE=true`; the `/forgot` page
+then shows the reset link directly. Never enable that in production.
+
+Tests:
+
+```bash
+cd backend && python manage.py test     # API: auth, reset, change-password
+cd frontend && npm run build            # typecheck + production build
+```
+
+## Deployment
+
+### Option A — GitHub Pages (frontend only, already set up)
+
+`.github/workflows/pages.yml` builds `frontend/` and publishes it to
+https://vitalx-hackathon.github.io/vitalx/ on every push to `main`.
+This is a **static demo**: agent browsing and the assistant work (with a
+visitor's own model key), but account features need the API and will
+show a “couldn't reach the server” message — there is no backend on
+GitHub Pages.
+
+### Option B — Vercel (frontend + backend, one project)
+
+`vercel.json` deploys two services from this repo: `frontend` (Vite) at
+`/*` and `backend` (Django) at `/api/*`, so the browser calls its own
+origin's `/api/...`. Steps:
+
+1. Import this repo in Vercel (it reads `vercel.json` automatically).
+2. Set environment variables (Production + Preview): at minimum
+   `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`,
+   `DJANGO_ALLOWED_HOSTS` (your domain), `FRONTEND_URL` (your domain),
+   and `DATABASE_URL` (see Supabase below). `VERCEL_URL`-derived hosts
+   and CSRF origins are handled automatically.
+3. Create the database tables once against that `DATABASE_URL`:
+   `DATABASE_URL=… python backend/manage.py migrate`
+   (serverless deploys don't run migrations for you).
+4. Optionally set `EMAIL_HOST` etc. so password-reset emails deliver.
+
+### Database: Supabase (recommended Postgres)
+
+The backend needs any Postgres via `DATABASE_URL`; Supabase works well:
+create a project (e.g. `vitalx`), then copy its connection string from
+Project Settings → Database (the **pooler** string, port 6543, is best
+for serverless), set it as `DATABASE_URL`, and run `migrate` as above.
+Locally, leaving `DATABASE_URL` unset uses SQLite instead.
+
+### Option C — Any Django host
+
+`backend/Procfile` (`gunicorn config.wsgi` + release `migrate`) works on
+Heroku/Railway/Render-style platforms; point the frontend's
+`VITE_API_BASE_URL` at it if it isn't behind the same domain/rewrite.
