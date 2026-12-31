@@ -4,7 +4,7 @@ import { Bot } from "lucide-react";
 import { icons } from "../components/Network";
 
 interface Def { name:string; function?:{description:string}; tools?:string[]; toolbox?:string }
-const toolLabels:Record<string,string>={calculate_budget:"Budget calculator tool (exact totals)",create_schedule:"Calendar file (.ics) tool"}
+const toolLabels:Record<string,string>={calculate_budget:"Budget calculator tool (exact totals)",create_schedule:"Calendar file (.ics) tool",consult_guide:"Domain knowledge guides tool",remember_preference:"Memory: save preference tool",recall_preferences:"Memory: recall preferences tool"}
 interface Net { metadata?:{categories?:Record<string,string>}; tools:Def[] }
 const cats=["All","Travel","Research","Finance","Shopping","Productivity","Education","Developer Tools","Other"];
 const field="w-full rounded-xl border border-white/15 bg-bg2 p-3";

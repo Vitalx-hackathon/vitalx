@@ -26,8 +26,12 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
             provider you choose. Two specialists also have real tools that run in this
             browser: the finance agent calculates itemised budgets exactly (totals,
             category subtotals, remaining vs budget), and the productivity agent turns a
-            plan into a downloadable calendar file (.ics). Nothing is booked or bought —
-            the tools only calculate and generate the file.
+            plan into a downloadable calendar file (.ics). Specialists can also consult
+            built-in domain guides (Lagos trips, budgeting, study methods, laptop specs,
+            simple science explanations) and remember preferences you state — currency,
+            budget limits, schedule style — in this browser only, so later tasks fit you.
+            Nothing is booked or bought — the tools only calculate, look up, remember,
+            and generate files.
           </li>
           <li>
             <Link className="text-cyan" to="/connections">My connections</Link> — review the

@@ -18,7 +18,7 @@
   "version": 1,
   "module": "./site-actions.js",
   "bridge": "./bridge/action-bridge.html",
-  "agentTools": ["calculate_budget", "create_schedule"],
+  "agentTools": ["calculate_budget", "create_schedule", "consult_guide", "remember_preference", "recall_preferences"],
   "hostPage": true
  },
  "llm_router": {

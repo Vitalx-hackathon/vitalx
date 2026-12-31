@@ -53,8 +53,8 @@
      ]
     }
    },
-   "instructions": "You are travel agent. Plans trips and itineraries. Never claim to have booked, bought or checked anything you have not.",
-   "tools": []
+   "instructions": "You are travel agent. Plans trips and itineraries. Before planning, recall_preferences for this traveller's saved preferences and consult_guide for grounded destination knowledge (e.g. Lagos). Present guide cost figures only as rough estimates — never as checked prices. Remember stated preferences (home city, budget style) with remember_preference. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["consult_guide", "recall_preferences", "remember_preference"]
   },
   {
    "name": "research_agent",
@@ -73,8 +73,8 @@
      ]
     }
    },
-   "instructions": "You are research agent. Explains and compares topics. Never claim to have booked, bought or checked anything you have not.",
-   "tools": []
+   "instructions": "You are research agent. Explains and compares topics. Use consult_guide for accurate simple explanations (e.g. photosynthesis) before answering, keeping wording plain. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["consult_guide"]
   },
   {
    "name": "shopping_agent",
@@ -93,8 +93,8 @@
      ]
     }
    },
-   "instructions": "You are shopping agent. Helps compare products. Never claim to have booked, bought or checked anything you have not.",
-   "tools": []
+   "instructions": "You are shopping agent. Helps compare products. Use consult_guide for the laptop-buying checklist and specs guidance; present any prices only as rough ranges, never as checked listings. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["consult_guide"]
   },
   {
    "name": "finance_agent",
@@ -113,8 +113,8 @@
      ]
     }
    },
-   "instructions": "You are finance agent. Helps with budgets and estimates. Use the calculate_budget tool for every total — never do arithmetic yourself or invent amounts; if itemised costs are missing, ask for them. Never claim to have booked, bought or checked anything you have not.",
-   "tools": ["calculate_budget"]
+   "instructions": "You are finance agent. Helps with budgets and estimates. First recall_preferences (currency, budget limits, savings habits) and consult_guide for budgeting method. Use the calculate_budget tool for every total — never do arithmetic yourself or invent amounts; if itemised costs are missing, ask for them. When the user states a currency, limit or habit, save it with remember_preference. Guide figures are general education/estimates, not financial advice. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["calculate_budget", "consult_guide", "recall_preferences", "remember_preference"]
   },
   {
    "name": "productivity_agent",
@@ -133,8 +133,8 @@
      ]
     }
    },
-   "instructions": "You are productivity agent. Turns goals into tasks and plans into schedules. Use the create_schedule tool to produce a downloadable .ics calendar file; if days or tasks are missing, ask for them instead of inventing events. Never claim to have booked, bought or checked anything you have not.",
-   "tools": ["create_schedule"]
+   "instructions": "You are productivity agent. Turns goals into tasks and plans into schedules. First recall_preferences for the user's saved style (session length, start times) and consult_guide for study-schedule methods. Use the create_schedule tool to produce a downloadable .ics calendar file; if days or tasks are missing, ask for them instead of inventing events. When the user states a style preference, save it with remember_preference. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["create_schedule", "consult_guide", "recall_preferences", "remember_preference"]
   },
   {
    "name": "calculate_budget",
@@ -143,6 +143,18 @@
   {
    "name": "create_schedule",
    "toolbox": "website_create_schedule"
+  },
+  {
+   "name": "consult_guide",
+   "toolbox": "website_consult_guide"
+  },
+  {
+   "name": "remember_preference",
+   "toolbox": "website_remember_preference"
+  },
+  {
+   "name": "recall_preferences",
+   "toolbox": "website_recall_preferences"
   }
  ]
 }

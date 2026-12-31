@@ -74,7 +74,7 @@ visitor saves a real key in ⚙ settings, the runtime upgrades to the
 BYOK router (`llm_router.byok_router`, or their chosen provider) and
 answers are real.
 
-**Real tools (site actions):** two specialists can also call deterministic
+**Real tools (site actions):** specialists can also call deterministic
 tools that run in the visitor's browser, registered by
 `frontend/public/site-actions.js` (loaded via the manifest's
 `actions.module`) and exposed through toolbox agents in
@@ -89,9 +89,19 @@ honest "needs items" receipts) in the Runtime monitor. Nothing is booked
 or bought by these tools. The budget calculator is also shared with other
 agent sites through the action bridge (`bridge/bridge-actions.js`,
 pointed to by `actions.bridge` in the manifest): any site running
-VitalX's network remotely gets the same exact calculator for its finance
-agent. The schedule download is deliberately not shared (writes are
-never shared with every caller).
+VitalX's network remotely gets the same exact calculator and domain guides for its agents. The
+schedule download is deliberately not shared (writes are never shared
+with every caller), and neither is memory.
+
+The agents are also "trained" for this architecture, without training
+model weights (visitors bring their own model/key): specialists consult
+built-in domain guides (`consult_guide`, `frontend/public/knowledge.js`
+— Lagos trips, budgeting in Nigeria, study methods, laptop specs, simple
+science; all cost figures labelled estimates), remember preferences the
+user states in this browser only (`remember_preference` /
+`recall_preferences` — currency, budget limits, schedule style), and
+follow tuned instructions. Behaviour is regression-checked headlessly
+with `node scripts/eval-agents.mjs` (no key needed).
 
 **Hackathon conformance (Open Agentic Web Challenge, Stage 1):** judges
 run the challenge repo's `conformance/check_site.mjs` (Node 22 + Chrome)

@@ -3,21 +3,30 @@
 // VitalX page — the shared action is pure calculation, so it needs none.
 // The local-only page actions in ../site-actions.js are NOT shared from here
 // except the one re-declared below with availability "bridge".
-import { calculateBudgetAction } from "../site-actions.js";
+import { calculateBudgetAction, consultGuideAction } from "../site-actions.js";
 
 /**
- * Shares the budget calculator with any other agent site that runs VitalX's
- * network: it registers the page action's identical definition (same name,
- * description and schema, so the network's instructions fit both) as a bridge
- * read that any caller origin may use. The calculation is stateless and works
- * only on numbers the caller provides, so "*" leaks nothing.
+ * Shares two stateless reads with any other agent site that runs VitalX's
+ * network: the budget calculator and the domain guides. Both register the
+ * page actions' identical definitions (same names, descriptions and schemas,
+ * so the network's instructions fit both) as bridge reads that any caller
+ * origin may use. Neither holds visitor data — the calculator works only on
+ * numbers the caller provides, the guides are static reference text — so "*"
+ * leaks nothing.
  *
- * create_schedule is deliberately not shared: it writes a file download, and
- * writes are never shared with every caller.
+ * create_schedule and the memory actions are deliberately not shared:
+ * create_schedule writes a file download (writes are never shared with every
+ * caller), and the memory actions read/write this visitor's private
+ * preferences.
  */
 export function registerActions(actions) {
   actions.register({
     ...calculateBudgetAction,
+    availability: "bridge",
+    callerOrigins: ["*"],
+  });
+  actions.register({
+    ...consultGuideAction,
     availability: "bridge",
     callerOrigins: ["*"],
   });
