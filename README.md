@@ -92,10 +92,15 @@ Configuration is environment-driven — see `.env.example` (repo root) and
 `DATABASE_URL` (unset = local SQLite; set = Postgres, e.g. Supabase),
 `FRONTEND_URL` (used in reset emails), SMTP vars (`EMAIL_HOST`, …).
 
-**Password reset locally:** with `DJANGO_DEBUG=true` and no SMTP server,
-reset links are printed to the Django console. For faster local testing
+**Password reset locally:** with no SMTP server, set
+`EMAIL_USE_CONSOLE=true` (or `DJANGO_DEBUG=true`) and reset links are
+printed to the Django console. For faster local testing
 set `PASSWORD_RESET_EXPOSE_TOKEN_IN_RESPONSE=true`; the `/forgot` page
 then shows the reset link directly. Never enable that in production.
+
+> **Debug mode:** `DJANGO_DEBUG` defaults to **false** everywhere —
+> set `DJANGO_DEBUG=true` in your shell only when you want verbose local
+> error pages while debugging, and never in production.
 
 Tests:
 
