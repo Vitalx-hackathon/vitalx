@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Bot } from "lucide-react";
 import { icons } from "../components/Network";
 
@@ -38,7 +39,7 @@ export default function Agents(){
       <p className="text-sm text-cyan">{catOf(a.name)}</p>
       <p className="text-muted">{a.function.description}</p>
       <button className="btn" aria-expanded={open===a.name} onClick={()=>setOpen(open===a.name?"":a.name)}>{open===a.name?"Hide details":"View details"}</button>
-      <a className="btn primary ml-2" href="./assistant.html">Use in assistant</a>
+      <Link className="btn primary ml-2" to="/assistant">Use in assistant</Link>
       
       {open===a.name&&<p className="text-sm text-muted">ID: {a.name}. Tools: {a.tools?.join(", ")||"none"}. </p>}
     </div>)}</div>

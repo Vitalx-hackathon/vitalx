@@ -1,9 +1,82 @@
-const pages:Record<string,[string,string]>={
-  connections:["My connections","No connected agents yet. Connecting needs the official runtime."],
-  activity:["Activity","No activity yet. Events will appear once the runtime is connected."],
-  docs:["Documentation","VitalX lists agents from a public network file. Running them needs the official browser runtime and your own model key."],
-  about:["About VitalX","A hackathon project for the Open Agentic Web Challenge."]};
-export default function Info({page}:{page:string}){
-  const [title,text]=pages[page]??["Not built yet","This page isn't ready."];
-  return <div className="card"><h1 className="mb-2 text-2xl font-bold">{title}</h1><p className="text-muted">{text}</p></div>;
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+
+const pages: Record<string, { title: string; body: ReactNode }> = {
+  docs: {
+    title: "Documentation",
+    body: (
+      <>
+        <p>
+          VitalX lists agents from a public network file (
+          <code className="text-cyan">vitalx.network.json</code>, pointed to by{" "}
+          <code className="text-cyan">agent-manifest.json</code>) and runs them with the
+          official browser runtime in <code className="text-cyan">public/runtime/</code>.
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <Link className="text-cyan" to="/agents">Explore agents</Link> — browse the network,
+            search and filter by category.
+          </li>
+          <li>
+            <Link className="text-cyan" to="/assistant">Command center</Link> — chat with the
+            front assistant, which delegates to travel, research, shopping, finance, and
+            productivity specialists. Add your own model key under ⚙ AI model settings; keys
+            never leave this browser except to the provider you choose.
+          </li>
+          <li>
+            <Link className="text-cyan" to="/connections">My connections</Link> — review the
+            agents in the network and your trust choices on this device.
+          </li>
+          <li>
+            <Link className="text-cyan" to="/runtime">Runtime monitor</Link> and{" "}
+            <Link className="text-cyan" to="/activity">Recent activity</Link> — follow what the
+            agents actually did.
+          </li>
+        </ul>
+        <p>
+          Accounts are handled by the Django API (<code className="text-cyan">/api/signup</code>,{" "}
+          <code className="text-cyan">/api/login</code>,{" "}
+          <code className="text-cyan">/api/password-reset</code>). See the repo README for
+          local development and deployment.
+        </p>
+      </>
+    ),
+  },
+  about: {
+    title: "About VitalX",
+    body: (
+      <>
+        <p>
+          VitalX is a hackathon project for the Open Agentic Web Challenge: one web, many
+          agents. Instead of one mega-assistant, a front agent delegates each request to a
+          specialist — trips, research, shopping comparisons, budgets, or task plans — and
+          shows you what each agent did.
+        </p>
+        <p>
+          Everything runs in your browser with your own model key, which means no agent here
+          can claim to have booked, bought, or checked anything it hasn’t.
+        </p>
+      </>
+    ),
+  },
+};
+
+export default function Info({ page }: { page: string }) {
+  const entry = pages[page];
+  if (!entry)
+    return (
+      <div className="card space-y-3">
+        <h1 className="text-2xl font-bold">Page not found</h1>
+        <p className="text-muted">That page doesn’t exist.</p>
+        <Link className="btn primary" to="/">
+          Go home
+        </Link>
+      </div>
+    );
+  return (
+    <div className="card space-y-3">
+      <h1 className="mb-2 text-2xl font-bold">{entry.title}</h1>
+      {entry.body}
+    </div>
+  );
 }
