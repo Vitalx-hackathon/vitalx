@@ -1,10 +1,12 @@
 """VitalX backend settings.
 
 Configuration is environment-driven so the same code runs locally
-(SQLite, debug on) and in production on Vercel / any Django host
-(Postgres via DATABASE_URL — e.g. a Supabase project — debug off).
+(SQLite by default, debug off unless DJANGO_DEBUG=true) and in
+production on Vercel / any Django host (Postgres via DATABASE_URL —
+e.g. a Supabase project).
 See backend/.env.example and the repo README.
 """
+import logging
 import os
 import secrets
 import urllib.parse
@@ -38,7 +40,13 @@ if not SECRET_KEY:
     # anywhere you care about that (i.e. everywhere beyond a laptop).
     SECRET_KEY = secrets.token_hex(32)
     if not DEBUG:
-        print("WARNING: DJANGO_SECRET_KEY is not set; using an ephemeral key.")
+        # Log to stderr via logging — never print() from settings: Vercel's
+        # Django build reads settings by executing manage.py and parsing
+        # its stdout as JSON, so any stdout output here breaks the build
+        # ([DJANGO_SETTINGS_FAILED] Unexpected token 'W', "WARNING: D"...).
+        logging.getLogger(__name__).warning(
+            "DJANGO_SECRET_KEY is not set; using an ephemeral key."
+        )
 
 ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 for _var in ("VERCEL_URL", "VERCEL_BRANCH_URL"):
