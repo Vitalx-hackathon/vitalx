@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Bot } from "lucide-react";
 import { icons } from "../components/Network";
 
-interface Def { name:string; function:{description:string}; tools?:string[] }
+interface Def { name:string; function?:{description:string}; tools?:string[]; toolbox?:string }
+const toolLabels:Record<string,string>={calculate_budget:"Budget calculator tool (exact totals)",create_schedule:"Calendar file (.ics) tool"}
 interface Net { metadata?:{categories?:Record<string,string>}; tools:Def[] }
 const cats=["All","Travel","Research","Finance","Shopping","Productivity","Education","Developer Tools","Other"];
 const field="w-full rounded-xl border border-white/15 bg-bg2 p-3";
@@ -25,8 +26,8 @@ export default function Agents(){
   if(error)return <p className="card text-err">Could not load agents: {error}</p>;
   if(!net)return <p className="text-muted">Loading agents…</p>;
   const catOf=(n:string)=>net.metadata?.categories?.[n]??"Other";
-  const list=net.tools.filter(a=>a.name!==front&&(cat==="All"||catOf(a.name)===cat)&&
-    `${a.name.replace(/_/g," ")} ${a.function.description} ${catOf(a.name)}`.toLowerCase().includes(q.toLowerCase()));
+  const list=net.tools.filter(a=>!a.toolbox&&a.name!==front&&(cat==="All"||catOf(a.name)===cat)&&
+    `${a.name.replace(/_/g," ")} ${a.function?.description??""} ${catOf(a.name)}`.toLowerCase().includes(q.toLowerCase()));
   return <div className="space-y-4">
     <h1 className="glow text-4xl font-bold">Explore agents</h1>
     <p className="text-muted">Agents listed in the VitalX network file. Use them through the VitalX Assistant.</p>
@@ -37,11 +38,11 @@ export default function Agents(){
       {(()=>{const Icon=icons[catOf(a.name)]??Bot;return <span className="float inline-block rounded-2xl bg-gradient-to-br from-violet to-blue p-4"><Icon/></span>})()}
       <h2 className="text-xl font-semibold capitalize">{a.name.replace(/_/g," ")}</h2>
       <p className="text-sm text-cyan">{catOf(a.name)}</p>
-      <p className="text-muted">{a.function.description}</p>
+      <p className="text-muted">{a.function?.description}</p>
       <button className="btn" aria-expanded={open===a.name} onClick={()=>setOpen(open===a.name?"":a.name)}>{open===a.name?"Hide details":"View details"}</button>
       <Link className="btn primary ml-2" to="/assistant">Use in assistant</Link>
       
-      {open===a.name&&<p className="text-sm text-muted">ID: {a.name}. Tools: {a.tools?.join(", ")||"none"}. </p>}
+      {open===a.name&&<p className="text-sm text-muted">ID: {a.name}. Tools: {(a.tools??[]).map(t=>toolLabels[t]??t).join(", ")||"none"}. </p>}
     </div>)}</div>
   </div>;
 }
