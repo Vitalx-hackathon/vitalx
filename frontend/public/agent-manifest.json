@@ -1,0 +1,5 @@
+{
+ "name": "vitalx",
+ "front_man": "vitalx_assistant",
+ "hocon": "vitalx.network.json"
+}

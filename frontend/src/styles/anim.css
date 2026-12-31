@@ -1,0 +1,2 @@
+@media (prefers-reduced-motion:no-preference){main>*{animation:rise .4s ease both}.card,.btn{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}

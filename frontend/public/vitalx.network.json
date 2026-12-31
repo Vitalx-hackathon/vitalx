@@ -1,0 +1,140 @@
+{
+ "metadata": {
+  "description": "VitalX draft agent network",
+  "categories": {
+   "travel_agent": "Travel",
+   "research_agent": "Research",
+   "shopping_agent": "Shopping",
+   "finance_agent": "Finance",
+   "productivity_agent": "Productivity"
+  }
+ },
+ "tools": [
+  {
+   "name": "vitalx_assistant",
+   "function": {
+    "description": "Delegates requests to specialist agents.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The request in plain language."
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   "instructions": "You are vitalx assistant. Delegates requests to specialist agents. Never claim to have booked, bought or checked anything you have not.",
+   "tools": [
+    "travel_agent",
+    "research_agent",
+    "shopping_agent",
+    "finance_agent",
+    "productivity_agent"
+   ]
+  },
+  {
+   "name": "travel_agent",
+   "function": {
+    "description": "Plans trips and itineraries.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The request in plain language."
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   "instructions": "You are travel agent. Plans trips and itineraries. Never claim to have booked, bought or checked anything you have not.",
+   "tools": []
+  },
+  {
+   "name": "research_agent",
+   "function": {
+    "description": "Explains and compares topics.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The request in plain language."
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   "instructions": "You are research agent. Explains and compares topics. Never claim to have booked, bought or checked anything you have not.",
+   "tools": []
+  },
+  {
+   "name": "shopping_agent",
+   "function": {
+    "description": "Helps compare products.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The request in plain language."
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   "instructions": "You are shopping agent. Helps compare products. Never claim to have booked, bought or checked anything you have not.",
+   "tools": []
+  },
+  {
+   "name": "finance_agent",
+   "function": {
+    "description": "Helps with budgets and estimates.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The request in plain language."
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   "instructions": "You are finance agent. Helps with budgets and estimates. Never claim to have booked, bought or checked anything you have not.",
+   "tools": []
+  },
+  {
+   "name": "productivity_agent",
+   "function": {
+    "description": "Turns goals into tasks.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The request in plain language."
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   "instructions": "You are productivity agent. Turns goals into tasks. Never claim to have booked, bought or checked anything you have not.",
+   "tools": []
+  }
+ ]
+}
