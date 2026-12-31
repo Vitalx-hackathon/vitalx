@@ -3,10 +3,19 @@ import { Link } from "react-router-dom";
 import RuntimeStatus from "../components/RuntimeStatus";
 import {
   getStoredEvents,
+  isDemoMode,
   mountAssistant,
   runtime,
+  sendViaMountedChat,
   unmountAssistant,
 } from "../runtime/runtime-client";
+
+const FALLBACK_PROMPTS = [
+  "Plan a three-day trip to Lagos under a budget",
+  "Make me a study schedule",
+  "Explain how photosynthesis works, simply",
+  "Help me compare two budget laptops",
+];
 import type { Agent, ApprovalRequest, ExecutionEvent } from "../types/contracts";
 
 /**
@@ -21,6 +30,33 @@ export function Command() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [approval, setApproval] = useState<ApprovalRequest | null>(null);
+  const [demo, setDemo] = useState(false);
+  const [samples, setSamples] = useState<string[]>(FALLBACK_PROMPTS);
+  const [chipNote, setChipNote] = useState("");
+
+  // Sample prompts come from the published manifest (agent-manifest.json),
+  // so publishers can change them without touching this page.
+  useEffect(() => {
+    let alive = true;
+    fetch("./agent-manifest.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => {
+        const q: unknown = m?.networks?.[0]?.sample_queries;
+        if (alive && Array.isArray(q) && q.length) {
+          setSamples(q.filter((s): s is string => typeof s === "string" && !!s));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  function runSample(query: string) {
+    setChipNote("");
+    const sent = hostRef.current ? sendViaMountedChat(hostRef.current, query) : false;
+    if (!sent) setChipNote("The chat is still loading — try again in a moment.");
+  }
 
   useEffect(() => {
     const host = hostRef.current;
@@ -28,7 +64,11 @@ export function Command() {
     let alive = true;
     setLoading(true);
     mountAssistant(host)
-      .then(() => alive && setLoading(false))
+      .then(() => {
+        if (!alive) return;
+        setLoading(false);
+        setDemo(isDemoMode());
+      })
       .catch((e) => {
         if (!alive) return;
         setLoading(false);
@@ -54,9 +94,36 @@ export function Command() {
         </span>
       </div>
       <p className="text-sm text-muted">
-        Add your AI model key under ⚙ AI model settings in the chat. Requests are delegated by
-        the VitalX assistant to its specialist agents, running entirely in your browser.
+        Try an example, type your own request, or add your AI model key under ⚙ AI model
+        settings in the chat for real answers. Requests are delegated by the VitalX assistant
+        to its specialist agents, running entirely in your browser.
       </p>
+
+      {demo && (
+        <p className="card border-cyan/50 text-sm" role="status">
+          <b className="text-cyan">Demo mode — no key needed.</b> Responses are simulated so you
+          can watch the assistant delegate to its specialist agents. Add your own key in ⚙ AI
+          model settings inside the chat for real answers.
+        </p>
+      )}
+
+      <div className="space-y-2">
+        <p className="text-sm text-muted">Try an example:</p>
+        <div className="flex flex-wrap gap-2">
+          {samples.map((s) => (
+            <button
+              key={s}
+              type="button"
+              className="btn text-sm"
+              disabled={loading || !!error}
+              onClick={() => runSample(s)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        {chipNote && <p className="text-sm text-warn">{chipNote}</p>}
+      </div>
 
       {approval && (
         <div className="card space-y-2 border-warn/60" role="alert">

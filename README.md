@@ -64,6 +64,16 @@ manifest and executed in the browser. A visitor adds their own key
 stored only in that browser's localStorage and sent only to the chosen
 provider.
 
+**Demo mode (no key needed):** `agent-manifest.json` publishes
+`llm_router.base_url` as the runtime's built-in `browser://mock` router
+with `mock: true`, so keyless visitors immediately get simulated
+responses that still exercise the full delegation flow. The Command
+center labels this state with a “Demo mode” banner and offers one-click
+sample prompts (from the manifest's `sample_queries`). As soon as a
+visitor saves a real key in ⚙ settings, the runtime upgrades to the
+BYOK router (`llm_router.byok_router`, or their chosen provider) and
+answers are real.
+
 ## Run locally
 
 You need Python 3.11+ and Node 20+.

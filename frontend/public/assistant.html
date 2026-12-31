@@ -5,7 +5,9 @@
 const status=document.querySelector("#status"),base=new URL("./",location.href).href;
 try{
   const {boot}=await import(base+"runtime/index.js");
-  await boot("#agent-app",{originUrl:base,sandboxWorkerUrl:base+"runtime/sandbox-worker.js"});
-  status.textContent="Runtime loaded. Add your AI key in AI model settings.";
+  const {engine}=await boot("#agent-app",{originUrl:base,sandboxWorkerUrl:base+"runtime/sandbox-worker.js"});
+  status.textContent=engine?.mockLLM
+    ? "Demo mode: simulated responses, no key needed. Add your AI key in ⚙ AI model settings for real answers."
+    : "Runtime loaded. Add your AI key in AI model settings.";
 }catch(e){status.textContent="Runtime failed to load: "+e.message;console.error(e)}
 </script></body></html>
