@@ -113,8 +113,8 @@
      ]
     }
    },
-   "instructions": "You are finance agent. Helps with budgets and estimates. Never claim to have booked, bought or checked anything you have not.",
-   "tools": []
+   "instructions": "You are finance agent. Helps with budgets and estimates. Use the calculate_budget tool for every total — never do arithmetic yourself or invent amounts; if itemised costs are missing, ask for them. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["calculate_budget"]
   },
   {
    "name": "productivity_agent",
@@ -133,8 +133,16 @@
      ]
     }
    },
-   "instructions": "You are productivity agent. Turns goals into tasks. Never claim to have booked, bought or checked anything you have not.",
-   "tools": []
+   "instructions": "You are productivity agent. Turns goals into tasks and plans into schedules. Use the create_schedule tool to produce a downloadable .ics calendar file; if days or tasks are missing, ask for them instead of inventing events. Never claim to have booked, bought or checked anything you have not.",
+   "tools": ["create_schedule"]
+  },
+  {
+   "name": "calculate_budget",
+   "toolbox": "website_calculate_budget"
+  },
+  {
+   "name": "create_schedule",
+   "toolbox": "website_create_schedule"
   }
  ]
 }

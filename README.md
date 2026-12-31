@@ -74,6 +74,20 @@ visitor saves a real key in ⚙ settings, the runtime upgrades to the
 BYOK router (`llm_router.byok_router`, or their chosen provider) and
 answers are real.
 
+**Real tools (site actions):** two specialists can also call deterministic
+tools that run in the visitor's browser, registered by
+`frontend/public/site-actions.js` (loaded via the manifest's
+`actions.module`) and exposed through toolbox agents in
+`vitalx.network.json`: `calculate_budget` — the finance agent's exact
+itemised budget calculator (totals, category subtotals, largest item,
+remaining vs budget; it refuses to invent amounts and asks for itemised
+costs instead) — and `create_schedule` — the productivity agent builds a
+calendar and downloads it as an `.ics` file for Google/Apple/Outlook
+calendar import. With a real model key the agents fill in the structured
+items from the conversation; in demo mode you can watch the calls (with
+honest "needs items" receipts) in the Runtime monitor. Nothing is booked
+or bought by these tools.
+
 ## Run locally
 
 You need Python 3.11+ and Node 20+.

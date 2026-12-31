@@ -14,6 +14,12 @@
    ]
   }
  ],
+ "actions": {
+  "version": 1,
+  "module": "./site-actions.js",
+  "agentTools": ["calculate_budget", "create_schedule"],
+  "hostPage": true
+ },
  "llm_router": {
   "base_url": "browser://mock",
   "mock": true,
