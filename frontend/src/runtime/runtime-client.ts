@@ -314,6 +314,32 @@ export async function mountAssistant(container: HTMLElement): Promise<void> {
   }
 }
 
+/**
+ * True when the loaded engine is running on the browser mock router
+ * (agent-manifest.json: llm_router.mock) — i.e. no visitor key is in
+ * effect and answers are simulated. Once a visitor saves a real key in
+ * the assistant's ⚙ settings, the runtime upgrades to the BYOK router
+ * and this returns false. Used to label demo mode honestly in the UI.
+ */
+export function isDemoMode(): boolean {
+  return !!engine?.mockLLM;
+}
+
+/**
+ * Send a prompt through the mounted assistant chat UI (fills its input
+ * and clicks Send), so sample-prompt chips drive exactly the same path
+ * as a visitor typing. Returns false when the chat isn't mounted/ready.
+ */
+export function sendViaMountedChat(container: HTMLElement, text: string): boolean {
+  const input = container.querySelector<HTMLInputElement>("#ns-input");
+  const button = container.querySelector<HTMLButtonElement>("#ns-send");
+  if (!input || !button || input.disabled || button.disabled) return false;
+  input.value = text;
+  input.focus();
+  button.click();
+  return true;
+}
+
 export function unmountAssistant(container: HTMLElement) {
   container.innerHTML = "";
   uiMounted = false;

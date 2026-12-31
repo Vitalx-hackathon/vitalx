@@ -7,14 +7,16 @@
    "hocon": "./vitalx.network.json",
    "description": "An assistant that delegates to specialist agents.",
    "sample_queries": [
-    "Plan a three-day trip to Lagos",
-    "Make me a study schedule"
+    "Plan a three-day trip to Lagos under a budget",
+    "Make me a study schedule",
+    "Explain how photosynthesis works, simply",
+    "Help me compare two budget laptops"
    ]
   }
  ],
  "llm_router": {
-  "base_url": "https://api.otari.ai/api/v1",
-  "mock": false,
+  "base_url": "browser://mock",
+  "mock": true,
   "byok_router": "https://api.otari.ai/api/v1"
  },
  "allowed_peers": [],

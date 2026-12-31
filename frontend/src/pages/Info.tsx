@@ -20,8 +20,10 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
           <li>
             <Link className="text-cyan" to="/assistant">Command center</Link> — chat with the
             front assistant, which delegates to travel, research, shopping, finance, and
-            productivity specialists. Add your own model key under ⚙ AI model settings; keys
-            never leave this browser except to the provider you choose.
+            productivity specialists. Until you add a key it runs in demo mode with simulated
+            responses — no signup or key needed to try it. Add your own model key under ⚙ AI
+            model settings for real answers; keys never leave this browser except to the
+            provider you choose.
           </li>
           <li>
             <Link className="text-cyan" to="/connections">My connections</Link> — review the
