@@ -280,26 +280,30 @@ const scheduleItemSchema = {
   },
 };
 
-export function registerActions(actions) {
-  actions.register({
-    name: "calculate_budget",
-    description:
-      "Calculate an itemised budget exactly (totals, per-category subtotals, largest category, remaining vs budget). Prefer providing items:[{label, amount, category}] extracted from the conversation; request is the user's ask as fallback context. Use this for every budget total — never do the arithmetic yourself or invent amounts.",
-    effect: "read",
-    inputSchema: {
-      type: "object",
-      additionalProperties: false,
-      required: ["request"],
-      properties: {
-        request: { type: "string", minLength: 1, maxLength: 2000 },
-        title: { type: "string", minLength: 1, maxLength: 120 },
-        currency: { type: "string", enum: ["NGN", "USD", "GBP", "EUR"] },
-        budget: { type: "number", minimum: 0 },
-        items: { type: "array", minItems: 1, maxItems: 50, items: budgetItemSchema },
-      },
+// Exported so bridge/bridge-actions.js can share the identical definition
+// (name, description, schema) with other agent sites — one source of truth.
+export const calculateBudgetAction = {
+  name: "calculate_budget",
+  description:
+    "Calculate an itemised budget exactly (totals, per-category subtotals, largest category, remaining vs budget). Prefer providing items:[{label, amount, category}] extracted from the conversation; request is the user's ask as fallback context. Use this for every budget total — never do the arithmetic yourself or invent amounts.",
+  effect: "read",
+  inputSchema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["request"],
+    properties: {
+      request: { type: "string", minLength: 1, maxLength: 2000 },
+      title: { type: "string", minLength: 1, maxLength: 120 },
+      currency: { type: "string", enum: ["NGN", "USD", "GBP", "EUR"] },
+      budget: { type: "number", minimum: 0 },
+      items: { type: "array", minItems: 1, maxItems: 50, items: budgetItemSchema },
     },
-    execute: (args) => calculateBudget(args),
-  });
+  },
+  execute: (args) => calculateBudget(args),
+};
+
+export function registerActions(actions) {
+  actions.register(calculateBudgetAction);
 
   actions.register({
     name: "create_schedule",

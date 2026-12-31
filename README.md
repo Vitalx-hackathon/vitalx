@@ -86,7 +86,12 @@ calendar and downloads it as an `.ics` file for Google/Apple/Outlook
 calendar import. With a real model key the agents fill in the structured
 items from the conversation; in demo mode you can watch the calls (with
 honest "needs items" receipts) in the Runtime monitor. Nothing is booked
-or bought by these tools.
+or bought by these tools. The budget calculator is also shared with other
+agent sites through the action bridge (`bridge/bridge-actions.js`,
+pointed to by `actions.bridge` in the manifest): any site running
+VitalX's network remotely gets the same exact calculator for its finance
+agent. The schedule download is deliberately not shared (writes are
+never shared with every caller).
 
 **Hackathon conformance (Open Agentic Web Challenge, Stage 1):** judges
 run the challenge repo's `conformance/check_site.mjs` (Node 22 + Chrome)
