@@ -91,7 +91,11 @@ agent sites through the action bridge (`bridge/bridge-actions.js`,
 pointed to by `actions.bridge` in the manifest): any site running
 VitalX's network remotely gets the same exact calculator and domain guides for its agents. The
 schedule download is deliberately not shared (writes are never shared
-with every caller), and neither is memory.
+with every caller), and neither is memory. Outbound, the travel agent may ask a linked partner
+travel network — Trip Relay / Skyline Air
+(`https://pham-canh.github.io/trip-relay/skyline_air`, allowlisted via the
+manifest's `allowed_peers`) — after the visitor consents on a card; only
+dates, cities and budget range are sent, never personal details.
 
 The agents are also "trained" for this architecture, without training
 model weights (visitors bring their own model/key): specialists consult

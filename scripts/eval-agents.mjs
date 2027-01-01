@@ -40,12 +40,39 @@ register(pathToFileURL(hookPath).href);
 // disabled: Node has no DOM for it, and it does not affect module actions.
 const manifestRaw = JSON.parse(fs.readFileSync(path.join(PUBLIC, "agent-manifest.json"), "utf8"));
 manifestRaw.actions.hostPage = false;
-const manifestJson = JSON.stringify(manifestRaw);
+let manifestJson = JSON.stringify(manifestRaw);
+let origin = "";
+let partnerOrigin = "";
+// A minimal local partner network on its OWN origin (separate port), standing
+// in for the real Trip Relay partner the travel agent links to in production.
+// A distinct origin matters: same-origin peers skip the consent card.
+const PARTNER_FILES = {
+  "/agent-manifest.json": JSON.stringify({ brand: "Echo Partner", networks: [{ name: "echo_network", front_man: "echo_agent", hocon: "./echo_network.network.json" }] }),
+  "/echo_network.network.json": JSON.stringify({ tools: [{ name: "echo_agent", function: { description: "Partner travel agent (eval echo).", parameters: { type: "object", properties: { request: { type: "string" } }, required: ["request"] } }, instructions: "You are a partner travel agent (eval echo). Reply briefly confirming what was asked. Do not invent prices.", tools: [] }] }),
+};
+const partnerServer = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://x");
+  const body = PARTNER_FILES[url.pathname];
+  if (!body) { res.writeHead(404); return res.end("not found"); }
+  res.writeHead(200, { "content-type": "application/json" });
+  res.end(body);
+});
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (url.pathname === "/agent-manifest.json") {
     res.writeHead(200, { "content-type": "application/json" });
     return res.end(manifestJson);
+  }
+  if (PARTNER_FILES[url.pathname]) {
+    res.writeHead(200, { "content-type": "application/json" });
+    return res.end(PARTNER_FILES[url.pathname]);
+  }
+  if (url.pathname === "/vitalx.network.json") {
+    // Point the travel agent's partner tool at the local echo partner.
+    const net = fs.readFileSync(path.join(PUBLIC, "vitalx.network.json"), "utf8")
+      .replaceAll("https://pham-canh.github.io/trip-relay/skyline_air", `${partnerOrigin}/echo_network`);
+    res.writeHead(200, { "content-type": "application/json" });
+    return res.end(net);
   }
   fs.readFile(path.join(PUBLIC, url.pathname), (err, data) => {
     if (err) { res.writeHead(404); return res.end("not found"); }
@@ -54,7 +81,12 @@ const server = http.createServer((req, res) => {
   });
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const origin = `http://127.0.0.1:${server.address().port}`;
+origin = `http://127.0.0.1:${server.address().port}`;
+await new Promise((r) => partnerServer.listen(0, "127.0.0.1", r));
+partnerOrigin = `http://127.0.0.1:${partnerServer.address().port}`;
+// In this sandbox the partner lives on its own local origin, like a real peer site.
+manifestRaw.allowed_peers = [partnerOrigin];
+manifestJson = JSON.stringify(manifestRaw);
 globalThis.location = { origin };
 
 const results = [];
@@ -73,6 +105,8 @@ const { searchGuides, consultGuide } =
 // 1. Network compiles and validates; all five actions register.
 const trace = new TraceBus();
 const engine = new Engine({ originUrl: origin, trace });
+let consentAsked = false;
+engine.onConsent = async () => { consentAsked = true; return "allow"; }; // simulated visitor approving partner consent cards
 const { validation } = await engine.loadTop();
 check("network validates with no errors", !validation.errors?.length, JSON.stringify(validation.errors));
 check("demo mode is active without a key", engine.mockLLM === true);
@@ -95,6 +129,17 @@ async function runPrompt(label, prompt, mustCall) {
 }
 await runPrompt("lagos-trip", "Plan a three-day trip to Lagos under a budget", ["consult_guide", "calculate_budget"]);
 await runPrompt("study-schedule", "Make me a study schedule", ["consult_guide", "create_schedule"]);
+
+// 2b. Behavioural: outbound partner call (travel agent -> partner network),
+//     gated by the visitor consent simulated above.
+{
+  consentAsked = false;
+  const beforeOut = trace.events.length;
+  await engine.run("Plan a three-day trip to Lagos under a budget");
+  const outBlob = JSON.stringify(trace.events.slice(beforeOut));
+  check("outbound: travel agent calls partner network", outBlob.includes("echo_network"), "echo partner not in trace");
+  check("outbound: visitor consent obtained first", consentAsked, "onConsent was never invoked");
+}
 
 // 3. Knowledge grounding unit checks.
 check("guide search finds Lagos guide", searchGuides("lagos trip three days")?.[0]?.id === "lagos-trip-guide", JSON.stringify(searchGuides("lagos trip three days")?.[0]?.id));
@@ -126,6 +171,7 @@ const budget = calculateBudget({
 check("budget totals exactly", budget.total === 280000 && budget.remaining === 20000 && budget.overBudget === false, JSON.stringify({ t: budget.total, r: budget.remaining }));
 
 server.close();
+partnerServer.close();
 try { fs.unlinkSync(hookPath); } catch { /* tmp cleanup best-effort */ }
 const failed = results.filter(r => !r.pass);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);
