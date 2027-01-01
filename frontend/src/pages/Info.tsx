@@ -37,6 +37,12 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
             range are shared.
           </li>
           <li>
+            <Link className="text-cyan" to="/demo">Guided demo</Link> — a five-beat flagship
+            walkthrough (Lagos trip end to end): grounded planning, exact budget maths, a
+            consent-gated partner-network question, on-device memory, and a downloadable
+            calendar file. Each beat loads its prompt into the chat for you.
+          </li>
+          <li>
             <Link className="text-cyan" to="/connections">My connections</Link> — review the
             agents in the network and your trust choices on this device.
           </li>

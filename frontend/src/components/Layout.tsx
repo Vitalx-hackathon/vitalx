@@ -6,6 +6,7 @@ export const links: [string, string][] = [
   ["/", "Home"],
   ["/agents", "Explore agents"],
   ["/assistant", "Assistant"],
+  ["/demo", "Guided demo"],
   ["/about", "About"],
   ["/docs", "Documentation"],
 ];

@@ -9,6 +9,7 @@ import Connections from "./pages/Connections";
 import Activity from "./pages/Activity";
 import Info from "./pages/Info";
 import { Command, Runtime } from "./pages/Command";
+import Demo from "./pages/Demo";
 import "./styles/index.css";
 import "./styles/anim.css";
 import "./styles/theme.css";
@@ -21,6 +22,7 @@ createRoot(document.getElementById("root")!).render(
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="assistant" element={<Command />} />
+        <Route path="demo" element={<Demo />} />
         <Route path="runtime" element={<Runtime />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="agents" element={<Agents />} />
