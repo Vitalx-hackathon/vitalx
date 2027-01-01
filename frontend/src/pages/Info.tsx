@@ -31,7 +31,10 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
             simple science explanations) and remember preferences you state — currency,
             budget limits, schedule style — in this browser only, so later tasks fit you.
             Nothing is booked or bought — the tools only calculate, look up, remember,
-            and generate files.
+            and generate files. With your permission, the travel agent can also ask a
+            partner travel site (Trip Relay / Skyline Air) about flights — you approve
+            that contact on a consent card first, and only dates, cities and budget
+            range are shared.
           </li>
           <li>
             <Link className="text-cyan" to="/connections">My connections</Link> — review the

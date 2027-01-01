@@ -26,7 +26,7 @@
   "mock": true,
   "byok_router": "https://api.otari.ai/api/v1"
  },
- "allowed_peers": [],
+ "allowed_peers": ["https://pham-canh.github.io"],
  "peer_policy": {
   "mode": "closed",
   "deny_origins": []
