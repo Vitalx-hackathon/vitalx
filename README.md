@@ -128,6 +128,12 @@ Vercel URL. With no key set, the check skips its one real model request
 by design because it skips the page check, even when every file check
 passes.
 
+**Flagship demo:** the `/demo` route is a guided five-beat walkthrough
+(Lagos trip end to end — grounded planning, exact budget maths, a
+consent-gated partner call, on-device memory, a downloadable calendar
+file) with one-click prompts into the live chat. `docs/DEMO.md` holds
+the shot-by-shot recording script for the submission video.
+
 ## Run locally
 
 You need Python 3.11+ and Node 20+.
