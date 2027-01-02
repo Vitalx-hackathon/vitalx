@@ -12,10 +12,10 @@ import RuntimeStatus from "../components/RuntimeStatus";
 import { supabase } from "../supabase";
 
 const actions = [
-  ["/assistant", "Command center", Sparkles],
+  ["/assistant", "Assistant", Sparkles],
   ["/agents", "Discover agents", Search],
   ["/connections", "My connections", Link2],
-  ["/runtime", "Runtime monitor", Cpu],
+  ["/runtime", "Live trace", Cpu],
   ["/activity", "Recent activity", Activity],
   ["/docs", "Documentation", BookOpen],
 ] as const;
@@ -120,7 +120,7 @@ export default function Dashboard() {
         </p>
 
         <Link to="/assistant" className="btn primary">
-          Open command center
+          Open assistant
         </Link>
       </div>
 

@@ -5,12 +5,10 @@ import { Menu, X } from "lucide-react";
 import { supabase } from "../supabase";
 
 export const links: [string, string][] = [
-  ["/", "Home"],
-  ["/agents", "Explore agents"],
   ["/assistant", "Assistant"],
   ["/demo", "Guided demo"],
-  ["/about", "About"],
-  ["/docs", "Documentation"],
+  ["/agents", "Agents"],
+  ["/docs", "Docs"],
 ];
 
 export default function Layout() {
@@ -36,10 +34,6 @@ export default function Layout() {
     };
   }, []);
 
-  const nav = signedIn
-    ? [...links, ["/dashboard", "Dashboard"] as [string, string]]
-    : links;
-
   return (
     <>
       <header className="border-b border-white/10 bg-bg2 px-5 py-4">
@@ -48,20 +42,37 @@ export default function Layout() {
             VITALX
           </Link>
 
-          <button
-            className="lg:hidden"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
+          <div className="flex items-center gap-3">
+            {!loading && !signedIn && (
+              <Link to="/login" className="btn" onClick={() => setOpen(false)}>
+                Sign in
+              </Link>
+            )}
+            {signedIn && (
+              <Link
+                to="/dashboard"
+                className="btn"
+                onClick={() => setOpen(false)}
+              >
+                Dashboard
+              </Link>
+            )}
+
+            <button
+              className="lg:hidden"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </div>
         </div>
 
         <nav
           className={`${open ? "flex" : "hidden"} mt-3 flex-col gap-3 lg:flex lg:flex-row lg:gap-6`}
         >
-          {nav.map(([to, label]) => (
+          {links.map(([to, label]) => (
             <NavLink
               key={to}
               to={to}
@@ -74,17 +85,6 @@ export default function Layout() {
             </NavLink>
           ))}
 
-          {!loading && !signedIn && (
-            <NavLink
-              to="/login"
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                isActive ? "text-cyan" : "text-muted"
-              }
-            >
-              Sign in
-            </NavLink>
-          )}
         </nav>
       </header>
 
@@ -92,7 +92,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="space-y-2 border-t border-white/10 p-5 text-sm text-muted">
+      <footer className="space-y-3 border-t border-white/10 p-5 text-sm text-muted">
         <p className="flex flex-wrap gap-4">
           {["about", "docs"].map((p) => (
             <Link key={p} to={"/" + p} className="capitalize">
@@ -103,6 +103,13 @@ export default function Layout() {
           <a href="https://github.com/cognizant-ai-labs/agentic-web">
             Official challenge repository
           </a>
+        </p>
+
+        <p className="flex flex-wrap items-center gap-4">
+          <span className="font-semibold text-white/70">Inspect:</span>
+          <Link to="/runtime">Live trace</Link>
+          <Link to="/activity">Activity</Link>
+          <Link to="/connections">Connections</Link>
         </p>
       </footer>
     </>

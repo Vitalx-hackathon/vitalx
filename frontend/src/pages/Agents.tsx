@@ -29,7 +29,7 @@ export default function Agents(){
   const list=net.tools.filter(a=>!a.toolbox&&a.name!==front&&(cat==="All"||catOf(a.name)===cat)&&
     `${a.name.replace(/_/g," ")} ${a.function?.description??""} ${catOf(a.name)}`.toLowerCase().includes(q.toLowerCase()));
   return <div className="space-y-4">
-    <h1 className="glow text-4xl font-bold">Explore agents</h1>
+    <h1 className="glow text-4xl font-bold">Agents</h1>
     <p className="text-muted">Agents listed in the VitalX network file. Use them through the VitalX Assistant.</p>
     <input aria-label="Search agents" placeholder="Search agents" value={q} onChange={e=>setQ(e.target.value)} className={field}/>
     <select aria-label="Category" value={cat} onChange={e=>setCat(e.target.value)} className={field}>{cats.map(c=><option key={c}>{c}</option>)}</select>

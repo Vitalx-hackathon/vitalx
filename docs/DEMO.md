@@ -25,7 +25,7 @@ works untour-guided at `/` or `/assistant` if you prefer typing.
 |---|-----------|----------|-----------|
 | 0 | Demo page, beat 1 visible | "VitalX is an open agentic website: a public agent network, executed in your browser, funded by the site itself — no key needed. Watch one request become five specialists." | Open on the page, don't narrate the setup. |
 | 1 | Click **Ask this** on "Ask for the Lagos trip" | Let the full delegation run; scroll the chat slowly. | "I ask for a three-day Lagos trip under a budget. The coordinator delegates — travel grounds itself in a built-in Lagos guide, every cost labelled an estimate — and finance refuses to invent numbers: it asks for my actual costs." |
-| 2 | Cutaway: Runtime monitor tab | Point at `tool:consult_guide`, `tool:calculate_budget` spans. | "Every hop is inspectable — agents, tools, receipts. This is the runtime trace, not a scripted animation." |
+| 2 | Cutaway: Live trace tab | Point at `tool:consult_guide`, `tool:calculate_budget` spans. | "Every hop is inspectable — agents, tools, receipts. This is the runtime trace, not a scripted animation." |
 | 3 | Click **Ask this** on "Give the real numbers" | Let finance answer. | "Now the exact figures: ₦280,000 total, ₦20,000 left of my ₦300,000 — computed by a tool, category by category. The model never does arithmetic." |
 | 4 | Click **Ask this** on "Ask a partner site" | Wait for the consent card; read it aloud; click approve (or deny once, then re-ask and approve — shows both paths, +20s). | "For flights, my agent asks a *different website's* agents — Trip Relay. Nothing leaves until I approve this card, which shows exactly what will be sent: route and dates, no personal details. Their agents now run in my browser, on the site's funded model." |
 | 5 | Click **Ask this** on "Teach it your preferences" | Show the memory receipt; then ask a quick follow-up yourself: "What's my budget currency and spare buffer?" | "I teach it two preferences. It stores them only in this browser — ask it back and it recalls them. Memory that never leaves the device." |
@@ -66,6 +66,6 @@ Free-form follow-up for beat 4 (unscripted is good — it proves recall):
    "VitalX — Lagos, end to end (Open Agentic Web Challenge)".
 2. Paste the link into the DevPost submission; submit the site URL
    `https://vitalx.vercel.app/` (or `/demo` — root embeds the same chat).
-3. Optional proof screenshots: Runtime monitor trace, the .ics download,
+3. Optional proof screenshots: Live trace, the .ics download,
    conformance `Result: PASS` from your local full check.
 4. Add VitalX to `docs/agentic_websites.md` in the challenge repo via PR.
