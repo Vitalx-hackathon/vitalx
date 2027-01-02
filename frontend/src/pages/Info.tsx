@@ -18,7 +18,7 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
             search and filter by category.
           </li>
           <li>
-            <Link className="text-cyan" to="/assistant">Command center</Link> — chat with the
+            <Link className="text-cyan" to="/assistant">Assistant</Link> — chat with the
             front assistant, which delegates to travel, research, shopping, finance, and
             productivity specialists. It runs on real model answers funded by the site through
             its own <code className="text-cyan">/api/llm</code> proxy — no signup or key needed to
@@ -48,7 +48,7 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
             agents in the network and your trust choices on this device.
           </li>
           <li>
-            <Link className="text-cyan" to="/runtime">Runtime monitor</Link> and{" "}
+            <Link className="text-cyan" to="/runtime">Live trace</Link> and{" "}
             <Link className="text-cyan" to="/activity">Recent activity</Link> — follow what the
             agents actually did.
           </li>

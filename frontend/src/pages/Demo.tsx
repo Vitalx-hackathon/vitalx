@@ -16,7 +16,7 @@ const BEATS: Beat[] = [
     prompt: "Plan a three-day trip to Lagos under a budget",
     watch:
       "The coordinator delegates to travel, research, shopping, finance and productivity. Travel consults the built-in Lagos guide (every cost labelled an estimate) and finance asks for your itemised costs instead of inventing prices.",
-    note: "No key needed — the site funds the model calls. Open the Runtime monitor in a second tab to watch each hop.",
+    note: "No key needed — the site funds the model calls. Open the Live trace in a second tab to watch each hop.",
   },
   {
     title: "Give the real numbers",
@@ -133,7 +133,7 @@ export default function Demo() {
             );
           })}
           <p className="text-sm text-muted">
-            Proof for every beat: the <Link className="text-cyan" to="/runtime">Runtime monitor</Link>{" "}
+            Proof for every beat: the <Link className="text-cyan" to="/runtime">Live trace</Link>{" "}
             shows each agent, tool call and receipt as it happens. Conformance and partner checks
             are reproducible from the repo README.
           </p>

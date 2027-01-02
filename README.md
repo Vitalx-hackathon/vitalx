@@ -19,7 +19,7 @@ key (BYOK). The site shows what each agent did.
 |---|---|
 | Home (`/`) | Pitch, animated network illustration, how-it-works steps |
 | Explore agents (`/agents`) | The 5 specialist agents from `vitalx.network.json`, searchable/filterable by category |
-| Command center (`/assistant`) | The official assistant chat, mounted in-app: ask for a trip plan, a study schedule, … and watch delegation happen |
+| Assistant (`/assistant`) | The official assistant chat, mounted in-app: ask for a trip plan, a study schedule, … and watch delegation happen |
 | My connections (`/connections`) | Agents in the published network + per-agent trust choices saved on this device |
 | Runtime monitor (`/runtime`) | Runtime status, load/inspect the compiled network, live execution log |
 | Recent activity (`/activity`) | Persisted history (latest 100 events) of agent executions on this device |
@@ -78,7 +78,7 @@ caps `max_tokens`, rate-limits per IP, validates the request shape, and
 streams the provider's SSE response back untouched. A visitor's own key
 is never sent to the proxy (the runtime strips it for publisher-funded
 routers), and the manifest publishes no BYOK router — the funded proxy
-is the single route. The Command center offers one-click sample prompts
+is the single route. The Assistant offers one-click sample prompts
 (from the manifest's `sample_queries`). If `LLM_PROXY_API_KEY` is unset
 on the server, the proxy returns an honest plain-language "not switched
 on" message and the rest of the site is unaffected.
@@ -163,8 +163,8 @@ npm install
 npm run dev        # http://localhost:5173 — Vite proxies /api to Django :8000
 ```
 
-Then open http://localhost:5173, create an account, and open the
-Command center to try the assistant (add a model key under ⚙).
+Then open http://localhost:5173 and try the assistant — no account or
+key needed (creating an account is optional, for the dashboard).
 
 Configuration is environment-driven — see `.env.example` (repo root) and
 `backend/.env.example`. Highlights: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`,

@@ -88,15 +88,15 @@ export function Command() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="glow text-4xl font-bold">Command center</h1>
+        <h1 className="glow text-4xl font-bold">Assistant</h1>
         <span className="text-sm text-muted">
           Runtime: <RuntimeStatus />
         </span>
       </div>
       <p className="text-sm text-muted">
-        Try an example, type your own request, or add your AI model key under ⚙ AI model
-        settings in the chat for real answers. Requests are delegated by the VitalX assistant
-        to its specialist agents, running entirely in your browser.
+        Ask for a trip plan, a study schedule, or anything else — the VitalX assistant
+        delegates to its specialist agents, running entirely in your browser. Real answers
+        are funded by the site; no key needed.
       </p>
 
       {demo && (
@@ -198,7 +198,7 @@ export function Runtime() {
 
   return (
     <div className="space-y-4">
-      <h1 className="glow text-4xl font-bold">Runtime monitor</h1>
+      <h1 className="glow text-4xl font-bold">Live trace</h1>
       <div className="card flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-muted">Status</p>
