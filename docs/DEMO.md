@@ -8,7 +8,7 @@ works untour-guided at `/` or `/assistant` if you prefer typing.
 
 1. Use a **fresh browser profile** (or incognito) so memory starts empty —
    beat 4 is about teaching it something new.
-2. Open `https://vitalx.vercel.app/demo` at 100% zoom, window maximised
+2. Open `https://vitalx-vtrb.vercel.app/demo` at 100% zoom, window maximised
    (1920×1080 recording recommended). Close other tabs.
 3. No key setup needed: the site funds real model calls through its
    own `/api/llm` proxy (server-side provider key, rate-limited), so
@@ -65,7 +65,7 @@ Free-form follow-up for beat 4 (unscripted is good — it proves recall):
 1. Upload unlisted (YouTube/Vimeo), title:
    "VitalX — Lagos, end to end (Open Agentic Web Challenge)".
 2. Paste the link into the DevPost submission; submit the site URL
-   `https://vitalx.vercel.app/` (or `/demo` — root embeds the same chat).
+   `https://vitalx-vtrb.vercel.app/` (or `/demo` — root embeds the same chat).
 3. Optional proof screenshots: Live trace, the .ics download,
    conformance `Result: PASS` from your local full check.
 4. Add VitalX to `docs/agentic_websites.md` in the challenge repo via PR.

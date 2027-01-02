@@ -22,7 +22,7 @@
   "hostPage": true
  },
  "llm_router": {
-  "base_url": "https://vitalx.vercel.app/api/llm",
+  "base_url": "https://vitalx-vtrb.vercel.app/api/llm",
   "publisher_funded": true
  },
  "allowed_peers": ["https://pham-canh.github.io"],

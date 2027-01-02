@@ -113,7 +113,7 @@ const publisherEngine = new Engine({ originUrl: origin, trace });
 const { validation } = await publisherEngine.loadTop();
 check("network validates with no errors", !validation.errors?.length, JSON.stringify(validation.errors));
 check("publisher-funded mode is active without a key", publisherEngine.publisherFundedLLM === true && publisherEngine.mockLLM === false);
-check("publisher router is the site proxy", publisherEngine.userRouter?.baseUrl === "https://vitalx.vercel.app/api/llm", publisherEngine.userRouter?.baseUrl);
+check("publisher router is the site proxy", publisherEngine.userRouter?.baseUrl === "https://vitalx-vtrb.vercel.app/api/llm", publisherEngine.userRouter?.baseUrl);
 
 // Behavioural engine: pinned to the runtime's in-process mock router.
 const engine = new Engine({
