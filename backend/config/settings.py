@@ -164,20 +164,24 @@ CORS_ALLOWED_ORIGINS = _env_list("CORS_ALLOWED_ORIGINS")
 CORS_ALLOW_ALL_ORIGINS = _env_bool("CORS_ALLOW_ALL_ORIGINS", default=DEBUG)
 CORS_ALLOW_HEADERS = ["authorization", "content-type"]
 
-# --- Publisher-funded LLM proxy (Otari) ---------------------------------------
+# --- Publisher-funded LLM proxy ----------------------------------------------
 # The frontend's manifest declares llm_router.publisher_funded, so the
 # browser runtime calls /api/llm/chat/completions with NO visitor key and
-# this backend pays. OTARI_API_KEY is server-side ONLY: set it in the
-# hosting dashboard's environment variables (Vercel per project), never in
-# git or the frontend bundle. Also set a spending limit on the key in the
-# Otari dashboard — that is the hard cap on what the site can spend.
-OTARI_API_KEY = os.environ.get("OTARI_API_KEY", "")
-OTARI_BASE_URL = os.environ.get(
-    "OTARI_BASE_URL", "https://api.otari.ai/api/v1"
+# this backend pays, using whatever OpenAI-compatible upstream is
+# configured below (Groq by default). LLM_PROXY_API_KEY is server-side
+# ONLY: set it in the hosting dashboard's environment variables (Vercel
+# per project), never in git or the frontend bundle. Also set a quota /
+# spending limit on the key at the provider — that is the hard cap on
+# what the site can spend.
+LLM_PROXY_API_KEY = os.environ.get("LLM_PROXY_API_KEY", "")
+LLM_PROXY_BASE_URL = os.environ.get(
+    "LLM_PROXY_BASE_URL", "https://api.groq.com/openai/v1"
 ).rstrip("/")
-OTARI_MODEL = os.environ.get("OTARI_MODEL", "alibaba/qwen3.8-flash")
-OTARI_PROXY_MAX_TOKENS = _env_int("OTARI_PROXY_MAX_TOKENS", 2048)
-OTARI_PROXY_RATE_PER_MIN = _env_int("OTARI_PROXY_RATE_PER_MIN", 60)
+LLM_PROXY_MODEL = os.environ.get("LLM_PROXY_MODEL", "openai/gpt-oss-120b")
+# Reasoning-capable models spend completion tokens on thinking before
+# answering, so the default ceiling is generous; providers bill per token.
+LLM_PROXY_MAX_TOKENS = _env_int("LLM_PROXY_MAX_TOKENS", 4096)
+LLM_PROXY_RATE_PER_MIN = _env_int("LLM_PROXY_RATE_PER_MIN", 60)
 
 # --- Static files -------------------------------------------------------------
 STATIC_URL = "static/"

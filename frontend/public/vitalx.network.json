@@ -10,7 +10,7 @@
   }
  },
  "llm_config": {
-  "model_name": "alibaba/qwen3.8-flash"
+  "model_name": "openai/gpt-oss-120b"
  },
  "link_labels": {
   "https://pham-canh.github.io/trip-relay/skyline_air": "Trip Relay — Skyline Air flights"

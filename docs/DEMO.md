@@ -11,10 +11,10 @@ works untour-guided at `/` or `/assistant` if you prefer typing.
 2. Open `https://vitalx.vercel.app/demo` at 100% zoom, window maximised
    (1920×1080 recording recommended). Close other tabs.
 3. No key setup needed: the site funds real model calls through its
-   own `/api/llm` proxy (server-side Otari key, rate-limited), so
-   answers are real in a fresh profile. Optional: save your own Otari
-   key in the chat's ⚙ **AI model settings** to spend your own
-   allowance instead — never show a key on camera either way.
+   own `/api/llm` proxy (server-side provider key, rate-limited), so
+   answers are real in a fresh profile. Optional: save your own key
+   in the chat's ⚙ **AI model settings** to spend your own allowance
+   instead — never show a key on camera either way.
 4. Optional second window/tab ready on `/runtime` for the trace cutaway.
 5. Test once end-to-end (the eval harness `node scripts/eval-agents.mjs`
    covers the wiring; a manual dry run covers your key + partner reachability).
