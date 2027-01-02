@@ -31,6 +31,11 @@ export default function Dashboard() {
 
     async function checkUser() {
       try {
+        if (!supabase) {
+          if (active) go("/login", { replace: true });
+          return;
+        }
+
         const { data, error } = await supabase.auth.getUser();
 
         if (!active) return;
@@ -52,20 +57,26 @@ export default function Dashboard() {
 
     checkUser();
 
-    const { data: { subscription } } =
-      supabase.auth.onAuthStateChange((event) => {
-        if (event === "SIGNED_OUT") {
-          go("/login", { replace: true });
-        }
-      });
+    const subscription = supabase
+      ? supabase.auth.onAuthStateChange((event) => {
+          if (event === "SIGNED_OUT") {
+            go("/login", { replace: true });
+          }
+        }).data.subscription
+      : null;
 
     return () => {
       active = false;
-      subscription.unsubscribe();
+      subscription?.unsubscribe();
     };
   }, [go]);
 
   async function out() {
+    if (!supabase) {
+      go("/login", { replace: true });
+      return;
+    }
+
     const { error } = await supabase.auth.signOut();
 
     if (error) {

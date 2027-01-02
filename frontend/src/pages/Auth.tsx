@@ -1,4 +1,4 @@
-import { supabase } from "../supabase";
+import { supabase, SUPABASE_UNAVAILABLE_MESSAGE } from "../supabase";
 import { FormEvent, useEffect, useState } from "react";
 import {
   Link,
@@ -36,6 +36,8 @@ export default function Auth({ mode }: { mode: Mode }) {
 
     async function checkSession() {
       try {
+        if (!supabase) throw new Error(SUPABASE_UNAVAILABLE_MESSAGE);
+
         const { data, error } = await supabase.auth.getUser();
 
         if (!active) return;
@@ -46,9 +48,13 @@ export default function Auth({ mode }: { mode: Mode }) {
         } else {
           setValidSession(true);
         }
-      } catch {
+      } catch (err) {
         if (active) {
-          setMsg("Unable to verify your session. Please try again.");
+          setMsg(
+            err instanceof Error
+              ? err.message
+              : "Unable to verify your session. Please try again."
+          );
         }
       } finally {
         if (active) setChecking(false);
@@ -76,6 +82,8 @@ export default function Auth({ mode }: { mode: Mode }) {
       const email = String(form.get("email") || "").trim();
 
       try {
+        if (!supabase) throw new Error(SUPABASE_UNAVAILABLE_MESSAGE);
+
         const { error } =
           await supabase.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin + "/",
@@ -178,6 +186,8 @@ export default function Auth({ mode }: { mode: Mode }) {
       }
 
       try {
+        if (!supabase) throw new Error(SUPABASE_UNAVAILABLE_MESSAGE);
+
         const { error } = await supabase.auth.updateUser({
           password,
         });
@@ -317,6 +327,8 @@ export default function Auth({ mode }: { mode: Mode }) {
     const password = String(form.get("password") || "");
 
     try {
+      if (!supabase) throw new Error(SUPABASE_UNAVAILABLE_MESSAGE);
+
       if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
           email,
