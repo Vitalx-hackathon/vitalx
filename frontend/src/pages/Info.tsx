@@ -20,10 +20,11 @@ const pages: Record<string, { title: string; body: ReactNode }> = {
           <li>
             <Link className="text-cyan" to="/assistant">Command center</Link> — chat with the
             front assistant, which delegates to travel, research, shopping, finance, and
-            productivity specialists. Until you add a key it runs in demo mode with simulated
-            responses — no signup or key needed to try it. Add your own model key under ⚙ AI
-            model settings for real answers; keys never leave this browser except to the
-            provider you choose. Two specialists also have real tools that run in this
+            productivity specialists. It runs on real model answers funded by the site through
+            its own <code className="text-cyan">/api/llm</code> proxy — no signup or key needed to
+            try it. You can instead add your own model key under ⚙ AI model settings, which
+            upgrades you to that provider directly; a saved key never leaves this browser
+            except to the provider you choose, and is never sent to the site's proxy. Two specialists also have real tools that run in this
             browser: the finance agent calculates itemised budgets exactly (totals,
             category subtotals, remaining vs budget), and the productivity agent turns a
             plan into a downloadable calendar file (.ics). Specialists can also consult

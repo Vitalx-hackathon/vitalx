@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from .llm_proxy import llm_proxy
 
 # Both bare ("login") and slashed ("login/") spellings are registered: the
 # frontend posts to /api/login, proxies/clients sometimes add the slash, and
@@ -21,4 +22,8 @@ urlpatterns = [
     path("password-reset/confirm/", views.password_reset_confirm),
     path("change-password", views.change_password),
     path("change-password/", views.change_password),
+    # Publisher-funded LLM proxy (manifest llm_router). POST only; the
+    # trailing-slash spelling mirrors the rest of this file.
+    path("llm/chat/completions", llm_proxy),
+    path("llm/chat/completions/", llm_proxy),
 ]

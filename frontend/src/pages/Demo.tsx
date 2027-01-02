@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Play } from "lucide-react";
-import { isDemoMode, mountAssistant, sendViaMountedChat, unmountAssistant } from "../runtime/runtime-client";
+import { mountAssistant, sendViaMountedChat, unmountAssistant } from "../runtime/runtime-client";
 
 interface Beat {
   title: string;
@@ -16,14 +16,14 @@ const BEATS: Beat[] = [
     prompt: "Plan a three-day trip to Lagos under a budget",
     watch:
       "The coordinator delegates to travel, research, shopping, finance and productivity. Travel consults the built-in Lagos guide (every cost labelled an estimate) and finance asks for your itemised costs instead of inventing prices.",
-    note: "Works in demo mode too — no key needed to see the delegation. Open the Runtime monitor in a second tab to watch each hop.",
+    note: "No key needed — the site funds the model calls. Open the Runtime monitor in a second tab to watch each hop.",
   },
   {
     title: "Give the real numbers",
     prompt: "Here are my costs: flights ₦85,000, hotel for 3 nights ₦120,000, food ₦45,000, transport ₦30,000. My total budget is ₦300,000.",
     watch:
       "Finance totals everything with the calculator tool: ₦280,000 in total, ₦20,000 remaining of the ₦300,000 budget — exact, with category subtotals. No mental arithmetic by the model.",
-    note: "Needs a real model key (⚙ AI model settings in the chat) so the agent extracts the items. In demo mode it honestly replies that itemised costs are still needed.",
+    note: "The funded model extracts your itemised costs for the calculator. Ask vaguely and it honestly replies that itemised costs are still needed, instead of inventing amounts.",
   },
   {
     title: "Ask a partner site — with consent",
@@ -45,7 +45,7 @@ const BEATS: Beat[] = [
       "Create a calendar schedule for the Lagos trip: Day 1 travel and hotel check-in (2 hours), Day 2 Lekki Conservation Centre and beach (3 hours), Day 3 National Museum and departure (2 hours).",
     watch:
       "Productivity builds the schedule and downloads an .ics file you can import into Google, Apple or Outlook Calendar. A real artefact from the agent — not just text claiming one exists.",
-    note: "Best with a real key so days and durations are extracted cleanly; demo mode shows the honest 'needs items' path instead of inventing events.",
+    note: "Days and durations are extracted from your message; without enough detail it shows the honest 'needs items' path instead of inventing events.",
   },
 ];
 
@@ -53,7 +53,6 @@ export default function Demo() {
   const hostRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [demoMode, setDemoMode] = useState(false);
   const [asked, setAsked] = useState<Set<number>>(new Set());
 
   useEffect(() => {
@@ -64,7 +63,6 @@ export default function Demo() {
       .then(() => {
         if (!alive) return;
         setLoading(false);
-        setDemoMode(isDemoMode());
       })
       .catch((e) => {
         if (!alive) return;
@@ -97,14 +95,13 @@ export default function Demo() {
           or type your own variant. The full recording script is in{" "}
           <code className="text-cyan">docs/DEMO.md</code> in the repo.
         </p>
-        {demoMode && (
-          <p className="card mt-3 max-w-3xl text-sm">
-            <b className="text-cyan">Demo mode:</b> no AI key saved, so replies are simulated and
-            labelled. The delegation, tool calls, consent card and honest “needs items” receipts
-            are all real runtime behaviour. Add a key under ⚙ AI model settings in the chat for
-            exact numbers on beats 2–5, then continue.
-          </p>
-        )}
+        <p className="card mt-3 max-w-3xl text-sm">
+          <b className="text-cyan">Real answers, funded by the site:</b> model calls run through
+          VitalX's own <code className="text-cyan">/api/llm</code> proxy (rate-limited; your key is
+          never sent there). The delegation, tool calls, consent card and honest “needs items”
+          receipts are all real runtime behaviour. Prefer your own provider? Add a key under
+          ⚙ AI model settings in the chat and you upgrade to it directly.
+        </p>
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-5">
