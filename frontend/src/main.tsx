@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { HashRouter, Routes, Route } from "react-router-dom";
-import { supabase } from "./supabase";
+import { supabase, SUPABASE_UNAVAILABLE_MESSAGE } from "./supabase";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Auth, { Mode } from "./pages/Auth";
@@ -36,19 +36,38 @@ async function initializeApp() {
       "/#/forgot?error=" + encodeURIComponent(message)
     );
   } else if (params.has("access_token")) {
-    const { data, error } = await supabase.auth.getSession();
-
-    if (error || !data.session) {
+    if (!supabase) {
       window.history.replaceState(
         null,
         "",
         "/#/forgot?error=" +
-          encodeURIComponent("Invalid or expired authentication link.")
+          encodeURIComponent(SUPABASE_UNAVAILABLE_MESSAGE)
       );
-    } else if (type === "recovery") {
-      window.history.replaceState(null, "", "/#/reset");
     } else {
-      window.history.replaceState(null, "", "/#/dashboard");
+      // Never let a failed session check stop the app from rendering.
+      try {
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error || !data.session) {
+          window.history.replaceState(
+            null,
+            "",
+            "/#/forgot?error=" +
+              encodeURIComponent("Invalid or expired authentication link.")
+          );
+        } else if (type === "recovery") {
+          window.history.replaceState(null, "", "/#/reset");
+        } else {
+          window.history.replaceState(null, "", "/#/dashboard");
+        }
+      } catch {
+        window.history.replaceState(
+          null,
+          "",
+          "/#/forgot?error=" +
+            encodeURIComponent("Invalid or expired authentication link.")
+        );
+      }
     }
   }
 
