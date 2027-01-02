@@ -67,7 +67,7 @@ sent only to the chosen provider.
 **Real AI for keyless visitors (publisher-funded):**
 `agent-manifest.json` declares `llm_router.publisher_funded: true` with
 `base_url` pointing at the site's own Django proxy
-(`https://vitalx.vercel.app/api/llm`), so visitors get real model
+(`https://vitalx-vtrb.vercel.app/api/llm`), so visitors get real model
 answers with no key at all — and no provider branding in the UI. The
 proxy (`POST /api/llm/chat/completions`) holds the site's provider key
 **server-side only** (`LLM_PROXY_API_KEY` env var — see
@@ -123,11 +123,11 @@ against the submitted URL — it reads the published files cross-origin and
 drives the page in headless Chrome. Run it the same way before submitting:
 
 ```bash
-node conformance/check_site.mjs https://vitalx.vercel.app/
+node conformance/check_site.mjs https://vitalx-vtrb.vercel.app/
 ```
 
 Submit the site root URL (the assistant chat is embedded on the home
-page) or `https://vitalx.vercel.app/assistant.html`. The public agent
+page) or `https://vitalx-vtrb.vercel.app/assistant.html`. The public agent
 files are served with `Access-Control-Allow-Origin: *` via `vercel.json`
 `headers`, so other sites can read the manifest and network file and call
 the network; the GitHub Pages mirror cannot set headers, so submit the
