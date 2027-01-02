@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // VitalX agent eval harness — the "training loop" for agent behaviour.
 //
-// Runs the real browser runtime headlessly in Node (demo-mode mock router,
-// no API key needed) and asserts the behaviours the instructions promise:
+// Runs the real browser runtime headlessly in Node. The published manifest
+// is publisher-funded (the site pays via its /api/llm proxy), so behavioural
+// runs pin a second engine to the in-process mock router — no API key
+// needed and no real credits are ever spent here. Asserts:
 // the network validates, all five site actions register, specialists call
 // the right tools, the knowledge guides answer the right topics, and the
 // memory actions store/recall honestly. Run it after any instruction,
@@ -103,13 +105,27 @@ const { searchGuides, consultGuide } =
   await import(pathToFileURL(path.join(PUBLIC, "knowledge.js")).href);
 
 // 1. Network compiles and validates; all five actions register.
+// A default engine follows the published manifest: publisher-funded via
+// the site's own /api/llm proxy, no visitor key involved (loadTop only —
+// no model call is made, so no credits are spent).
 const trace = new TraceBus();
-const engine = new Engine({ originUrl: origin, trace });
+const publisherEngine = new Engine({ originUrl: origin, trace });
+const { validation } = await publisherEngine.loadTop();
+check("network validates with no errors", !validation.errors?.length, JSON.stringify(validation.errors));
+check("publisher-funded mode is active without a key", publisherEngine.publisherFundedLLM === true && publisherEngine.mockLLM === false);
+check("publisher router is the site proxy", publisherEngine.userRouter?.baseUrl === "https://vitalx.vercel.app/api/llm", publisherEngine.userRouter?.baseUrl);
+
+// Behavioural engine: pinned to the runtime's in-process mock router.
+const engine = new Engine({
+  originUrl: origin,
+  trace,
+  byokKey: "eval-local-mock-key",
+  routerOverride: "browser://mock",
+});
 let consentAsked = false;
 engine.onConsent = async () => { consentAsked = true; return "allow"; }; // simulated visitor approving partner consent cards
-const { validation } = await engine.loadTop();
-check("network validates with no errors", !validation.errors?.length, JSON.stringify(validation.errors));
-check("demo mode is active without a key", engine.mockLLM === true);
+await engine.loadTop();
+check("local mock override engages for behavioural runs", engine.userRouter?.baseUrl === "browser://mock", JSON.stringify(engine.userRouter));
 
 const catalogNames = engine.actions.catalog({ base: engine.top.base, network: "vitalx" }).map(a => a.name).sort();
 check(

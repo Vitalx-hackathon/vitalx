@@ -9,6 +9,9 @@
    "productivity_agent": "Productivity"
   }
  },
+ "llm_config": {
+  "model_name": "alibaba/qwen3.8-flash"
+ },
  "link_labels": {
   "https://pham-canh.github.io/trip-relay/skyline_air": "Trip Relay — Skyline Air flights"
  },

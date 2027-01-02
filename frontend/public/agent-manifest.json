@@ -22,8 +22,8 @@
   "hostPage": true
  },
  "llm_router": {
-  "base_url": "browser://mock",
-  "mock": true,
+  "base_url": "https://vitalx.vercel.app/api/llm",
+  "publisher_funded": true,
   "byok_router": "https://api.otari.ai/api/v1"
  },
  "allowed_peers": ["https://pham-canh.github.io"],

@@ -22,6 +22,13 @@ def _env_bool(name, default=False):
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _env_int(name, default):
+    try:
+        return int(os.environ.get(name, "") or default)
+    except (TypeError, ValueError):
+        return default
+
+
 def _env_list(name, default=""):
     raw = os.environ.get(name, default)
     return [item.strip() for item in raw.split(",") if item.strip()]
@@ -156,6 +163,21 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = _env_list("CORS_ALLOWED_ORIGINS")
 CORS_ALLOW_ALL_ORIGINS = _env_bool("CORS_ALLOW_ALL_ORIGINS", default=DEBUG)
 CORS_ALLOW_HEADERS = ["authorization", "content-type"]
+
+# --- Publisher-funded LLM proxy (Otari) ---------------------------------------
+# The frontend's manifest declares llm_router.publisher_funded, so the
+# browser runtime calls /api/llm/chat/completions with NO visitor key and
+# this backend pays. OTARI_API_KEY is server-side ONLY: set it in the
+# hosting dashboard's environment variables (Vercel per project), never in
+# git or the frontend bundle. Also set a spending limit on the key in the
+# Otari dashboard — that is the hard cap on what the site can spend.
+OTARI_API_KEY = os.environ.get("OTARI_API_KEY", "")
+OTARI_BASE_URL = os.environ.get(
+    "OTARI_BASE_URL", "https://api.otari.ai/api/v1"
+).rstrip("/")
+OTARI_MODEL = os.environ.get("OTARI_MODEL", "alibaba/qwen3.8-flash")
+OTARI_PROXY_MAX_TOKENS = _env_int("OTARI_PROXY_MAX_TOKENS", 2048)
+OTARI_PROXY_RATE_PER_MIN = _env_int("OTARI_PROXY_RATE_PER_MIN", 60)
 
 # --- Static files -------------------------------------------------------------
 STATIC_URL = "static/"
