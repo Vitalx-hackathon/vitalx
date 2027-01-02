@@ -1,15 +1,15 @@
 """Publisher-funded LLM proxy: the site pays for model calls with a
-server-side Otari key so keyless visitors get real answers.
+server-side provider key so keyless visitors get real answers.
 
 The browser runtime (spec section 4, ``llm_router.publisher_funded``)
 POSTs OpenAI-compatible chat-completion requests here with NO visitor key.
 This view validates and caps the request, injects the site's
-``OTARI_API_KEY``, forces a cheap model + token ceiling, streams the
-upstream SSE response back, and never forwards any visitor-supplied
-``Authorization`` header.
+``LLM_PROXY_API_KEY``, forces the configured model + token ceiling,
+streams the upstream SSE response back, and never forwards any
+visitor-supplied ``Authorization`` header.
 
-Abuse controls (defence in depth — the hard cap is the spending limit set
-on the Otari key itself in the Otari dashboard):
+Abuse controls (defence in depth — the hard cap is the quota/spending
+limit set on the provider key itself):
 
 - fixed upstream URL from settings (no open relay / SSRF surface)
 - per-IP rate limit (cache counter, env-tunable)
@@ -39,8 +39,7 @@ UPSTREAM_TIMEOUT_SECONDS = 120
 
 NOT_CONFIGURED = (
     "This site's AI allowance is not switched on yet. "
-    "Please try again later, or add your own API key in the "
-    "assistant's AI model settings (gear icon)."
+    "Please try again later."
 )
 BUSY = "The AI assistant is busy right now. Please wait a moment and try again."
 UNAVAILABLE = "The AI service is unavailable right now. Please try again later."
@@ -80,7 +79,7 @@ def _client_ip(request):
 
 def _rate_limited(request):
     try:
-        limit = int(getattr(settings, "OTARI_PROXY_RATE_PER_MIN", 60))
+        limit = int(getattr(settings, "LLM_PROXY_RATE_PER_MIN", 60))
     except (TypeError, ValueError):
         limit = 60
     if limit <= 0:
@@ -125,10 +124,10 @@ def _build_payload(raw_body):
     payload = {
         # Forced server-side: the runtime may send a placeholder model in
         # keyless publisher mode, and the site only funds the cheap model.
-        "model": settings.OTARI_MODEL,
+        "model": settings.LLM_PROXY_MODEL,
         "messages": messages,
         "stream": True,
-        "max_tokens": int(settings.OTARI_PROXY_MAX_TOKENS),
+        "max_tokens": int(settings.LLM_PROXY_MAX_TOKENS),
     }
     if tools:
         payload["tools"] = tools
@@ -146,9 +145,9 @@ def llm_proxy(request):
     if _rate_limited(request):
         return _text_response(RATE_LIMITED, 429)
 
-    api_key = (getattr(settings, "OTARI_API_KEY", "") or "").strip()
+    api_key = (getattr(settings, "LLM_PROXY_API_KEY", "") or "").strip()
     if not api_key:
-        logger.warning("llm proxy called but OTARI_API_KEY is not configured")
+        logger.warning("llm proxy called but LLM_PROXY_API_KEY is not configured")
         return _text_response(NOT_CONFIGURED, 503)
 
     body = request.body or b""
@@ -159,7 +158,7 @@ def llm_proxy(request):
     if error is not None:
         return error
 
-    upstream_url = f"{settings.OTARI_BASE_URL}/chat/completions"
+    upstream_url = f"{settings.LLM_PROXY_BASE_URL}/chat/completions"
     upstream_request = urllib.request.Request(
         upstream_url,
         data=json.dumps(payload).encode("utf-8"),

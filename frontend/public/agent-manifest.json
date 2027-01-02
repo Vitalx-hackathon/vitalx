@@ -23,8 +23,7 @@
  },
  "llm_router": {
   "base_url": "https://vitalx.vercel.app/api/llm",
-  "publisher_funded": true,
-  "byok_router": "https://api.otari.ai/api/v1"
+  "publisher_funded": true
  },
  "allowed_peers": ["https://pham-canh.github.io"],
  "peer_policy": {

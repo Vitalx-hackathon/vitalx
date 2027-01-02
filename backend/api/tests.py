@@ -157,11 +157,11 @@ class _FakeUpstream:
 
 def _proxy_settings(**overrides):
     base = {
-        "OTARI_API_KEY": "server-side-secret",
-        "OTARI_BASE_URL": "https://upstream.example/v1",
-        "OTARI_MODEL": "alibaba/qwen3.8-flash",
-        "OTARI_PROXY_MAX_TOKENS": 777,
-        "OTARI_PROXY_RATE_PER_MIN": 60,
+        "LLM_PROXY_API_KEY": "server-side-secret",
+        "LLM_PROXY_BASE_URL": "https://upstream.example/v1",
+        "LLM_PROXY_MODEL": "openai/gpt-oss-120b",
+        "LLM_PROXY_MAX_TOKENS": 777,
+        "LLM_PROXY_RATE_PER_MIN": 60,
     }
     base.update(overrides)
     return override_settings(**base)
@@ -191,7 +191,7 @@ class LlmProxyTests(APITestCase):
         )
 
     def test_disabled_without_server_key(self):
-        with _proxy_settings(OTARI_API_KEY=""):
+        with _proxy_settings(LLM_PROXY_API_KEY=""):
             res = self.post_proxy()
         self.assertEqual(res.status_code, 503)
         self.assertIn(b"not switched on", res.content)
@@ -223,7 +223,7 @@ class LlmProxyTests(APITestCase):
         # The site's key goes upstream — never the visitor-supplied one.
         self.assertEqual(captured["authorization"], "Bearer server-side-secret")
         # Placeholder/runtime model replaced by the funded model; tokens capped.
-        self.assertEqual(captured["body"]["model"], "alibaba/qwen3.8-flash")
+        self.assertEqual(captured["body"]["model"], "openai/gpt-oss-120b")
         self.assertEqual(captured["body"]["max_tokens"], 777)
         self.assertTrue(captured["body"]["stream"])
         self.assertEqual(captured["body"]["tools"], tools)
@@ -244,7 +244,7 @@ class LlmProxyTests(APITestCase):
         def fake_urlopen(req, timeout=None):
             return _FakeUpstream()
 
-        with _proxy_settings(OTARI_PROXY_RATE_PER_MIN=2), patch(
+        with _proxy_settings(LLM_PROXY_RATE_PER_MIN=2), patch(
             "urllib.request.urlopen", fake_urlopen
         ):
             self.assertEqual(self.post_proxy().status_code, 200)

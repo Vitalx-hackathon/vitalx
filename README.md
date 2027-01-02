@@ -39,7 +39,7 @@ frontend/                  Vite + React SPA (HashRouter)
                            consent approvals through decide()
   src/types/contracts.ts   RuntimeClient / Agent / ExecutionEvent contracts
   public/runtime/          Official browser runtime (do not edit)
-  public/agent-manifest.json   Brand, network pointer, LLM router (Otari), policy
+  public/agent-manifest.json   Brand, network pointer, LLM router (publisher-funded proxy), policy
   public/vitalx.network.json   The agent network: vitalx_assistant front-man +
                                travel/research/shopping/finance/productivity
   public/assistant.html    Standalone assistant page (same runtime + BYOK storage)
@@ -60,7 +60,7 @@ existing tokens.
 
 The agent runtime needs **no server to execute the network**: networks
 are published as JSON + manifest and executed in the browser. A visitor
-can add their own key (Otari/OpenRouter/etc.) in the assistant's ⚙ AI
+can add their own key (Groq/OpenRouter/etc.) in the assistant's ⚙ AI
 model settings; keys are stored only in that browser's localStorage and
 sent only to the chosen provider.
 
@@ -68,19 +68,20 @@ sent only to the chosen provider.
 `agent-manifest.json` declares `llm_router.publisher_funded: true` with
 `base_url` pointing at the site's own Django proxy
 (`https://vitalx.vercel.app/api/llm`), so visitors get real model
-answers with no key at all. The proxy (`POST /api/llm/chat/completions`)
-holds the site's Otari key **server-side only** (`OTARI_API_KEY` env
-var — see `backend/.env.example`), forces a cheap model
-(`OTARI_MODEL`, default `alibaba/qwen3.8-flash`), caps `max_tokens`,
-rate-limits per IP, validates the request shape, and streams the
-provider's SSE response back untouched. A visitor's own key is never
-sent to the proxy (the runtime strips it for publisher-funded routers);
-visitors who save a key in ⚙ settings upgrade directly to
-`llm_router.byok_router` (Otari) or their chosen provider instead. The
-Command center offers one-click sample prompts (from the manifest's
-`sample_queries`). If `OTARI_API_KEY` is unset on the server, the proxy
-returns an honest plain-language "not switched on" message and the rest
-of the site is unaffected.
+answers with no key at all — and no provider branding in the UI. The
+proxy (`POST /api/llm/chat/completions`) holds the site's provider key
+**server-side only** (`LLM_PROXY_API_KEY` env var — see
+`backend/.env.example`; Groq by default:
+`LLM_PROXY_BASE_URL=https://api.groq.com/openai/v1`,
+`LLM_PROXY_MODEL=openai/gpt-oss-120b`), forces the configured model,
+caps `max_tokens`, rate-limits per IP, validates the request shape, and
+streams the provider's SSE response back untouched. A visitor's own key
+is never sent to the proxy (the runtime strips it for publisher-funded
+routers), and the manifest publishes no BYOK router — the funded proxy
+is the single route. The Command center offers one-click sample prompts
+(from the manifest's `sample_queries`). If `LLM_PROXY_API_KEY` is unset
+on the server, the proxy returns an honest plain-language "not switched
+on" message and the rest of the site is unaffected.
 
 **Real tools (site actions):** specialists can also call deterministic
 tools that run in the visitor's browser, registered by
@@ -106,7 +107,7 @@ manifest's `allowed_peers`) — after the visitor consents on a card; only
 dates, cities and budget range are sent, never personal details.
 
 The agents are also "trained" for this architecture, without training
-model weights (the funded model is a hosted Otari model; visitors may
+model weights (the funded model is a hosted Groq model; visitors may
 bring their own key instead): specialists consult
 built-in domain guides (`consult_guide`, `frontend/public/knowledge.js`
 — Lagos trips, budgeting in Nigeria, study methods, laptop specs, simple
@@ -123,8 +124,6 @@ drives the page in headless Chrome. Run it the same way before submitting:
 
 ```bash
 node conformance/check_site.mjs https://vitalx.vercel.app/
-# optional: also verifies one real model request, with your own low-limit key
-CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://vitalx.vercel.app/
 ```
 
 Submit the site root URL (the assistant chat is embedded on the home
@@ -133,9 +132,8 @@ files are served with `Access-Control-Allow-Origin: *` via `vercel.json`
 `headers`, so other sites can read the manifest and network file and call
 the network; the GitHub Pages mirror cannot set headers, so submit the
 Vercel URL. Because the site is publisher-funded, the page check
-runs keyless against the site's own `/api/llm` proxy; setting
-`CONFORMANCE_OTARI_API_KEY` additionally verifies one real model
-request directly at the `byok_router`. `--files-only` always ends FAIL
+runs keyless against the site's own `/api/llm` proxy — no key needed
+for the check. `--files-only` always ends FAIL
 by design because it skips the page check, even when every file check
 passes.
 
